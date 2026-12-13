@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penjelasan Interaktif Soal 4b — Page Replacement (LRU, Optimal, FIFO, MRU)</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #CBD5E1;
+    --text: #0F172A;
+    --muted: #475569;
+    --green: #15803D;
+    --teal: #0F766E;
+    --blue: #1D4ED8;
+    --purple: #6D28D9;
+    --amber: #B45309;
+    --orange-cell: #FED7AA;
+    --orange-text: #9A3412;
+    --fault-bg: #FEE2E2;
+    --fault-text: #B91C1C;
+    --hit-bg: #DCFCE7;
+    --hit-text: #15803D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #15803D 0%, #0F766E 100%);
+    color: #fff;
+    padding: 22px 26px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.18);
+    margin-bottom: 16px;
+  }
+  .hero-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: #FDE047; text-transform: uppercase; }
+  .hero h1 { margin: 4px 0 6px; font-size: 24px; line-height: 1.2; }
+  .hero p { margin: 0; font-size: 14px; color: #ECFDF5; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .card-title { font-weight: 800; font-size: 15px; margin: 0 0 10px; color: #0F172A; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: end;
+  }
+  @media (max-width: 780px) {
+    .controls-grid { grid-template-columns: 1fr; }
+  }
+  .input-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input[type="text"], input[type="number"] {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #fff;
+  }
+  #refInput { width: 390px; max-width: 100%; }
+  #frameInput { width: 84px; }
+
+  .btn {
+    border: 1px solid #CBD5E1;
+    background: #fff;
+    color: #0F172A;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #F1F5F9; border-color: #94A3B8; }
+  .btn-primary { background: #15803D; color: #fff; border-color: #15803D; }
+  .btn-primary:hover { background: #166534; }
+  .btn-active { background: #0F172A; color: #fff; border-color: #0F172A; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .tab {
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    background: #E2E8F0;
+    color: #334155;
+    transition: all 0.15s;
+  }
+  .tab:hover { background: #CBD5E1; }
+  .tab.active[data-algo="LRU"] { background: #15803D; color: #fff; }
+  .tab.active[data-algo="Optimal"] { background: #0F766E; color: #fff; }
+  .tab.active[data-algo="FIFO"] { background: #1D4ED8; color: #fff; }
+  .tab.active[data-algo="MRU"] { background: #6D28D9; color: #fff; }
+  .tab.active[data-algo="COMPARE"] { background: #B45309; color: #fff; }
+
+  .walkthrough-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+  .step-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .pill {
+    min-width: 34px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #CBD5E1;
+    background: #fff;
+    text-align: center;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform 0.1s;
+  }
+  .pill:hover { transform: translateY(-1px); }
+  .pill.hit { background: var(--hit-bg); color: var(--hit-text); border-color: #86EFAC; }
+  .pill.fault { background: var(--fault-bg); color: var(--fault-text); border-color: #FCA5A5; }
+  .pill.current { outline: 3px solid #0F172A; outline-offset: 1px; }
+  .pill span.idx { display: block; font-size: 9.5px; font-weight: 500; opacity: 0.75; }
+
+  .explain-box {
+    border-radius: 9px;
+    padding: 14px 16px;
+    border-left: 5px solid #15803D;
+    background: #F0FDF4;
+    margin-bottom: 14px;
+  }
+  .explain-box.is-fault { border-left-color: #DC2626; background: #FEF2F2; }
+  .explain-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .badge-hit { background: #15803D; color: #fff; }
+  .badge-fault { background: #DC2626; color: #fff; }
+
+  .candidate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .cand-card {
+    background: #fff;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .cand-card.victim {
+    border: 2px solid #DC2626;
+    background: #FFF1F2;
+  }
+  .cand-card.loaded {
+    border: 2px solid #EA580C;
+    background: #FFF7ED;
+  }
+
+  .table-wrap { overflow-x: auto; margin-top: 6px; }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: center;
+  }
+  table.matrix th, table.matrix td {
+    border: 1px solid #CBD5E1;
+    padding: 6px 5px;
+    min-width: 34px;
+  }
+  table.matrix th.rowhead {
+    background: #F1F5F9;
+    text-align: left;
+    padding-left: 10px;
+    min-width: 78px;
+    font-weight: 700;
+  }
+  table.matrix td.clickable, table.matrix th.clickable { cursor: pointer; }
+  table.matrix td.dimmed, table.matrix th.dimmed { opacity: 0.28; }
+  table.matrix td.col-active, table.matrix th.col-active {
+    box-shadow: inset 2px 0 0 #0F172A, inset -2px 0 0 #0F172A;
+  }
+  table.matrix td.cell-new { background: var(--orange-cell) !important; color: var(--orange-text); font-weight: 800; }
+  table.matrix td.cell-fault { background: var(--fault-bg) !important; color: var(--fault-text); font-weight: 800; }
+  table.matrix td.cell-hit { background: var(--hit-bg) !important; color: var(--hit-text); font-weight: 800; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .stat {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #F8FAFC;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-val { font-size: 22px; font-weight: 800; color: #0F172A; }
+
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .compare-table th, .compare-table td { border: 1px solid #CBD5E1; padding: 9px 10px; text-align: left; }
+  .compare-table th { background: #B45309; color: #fff; }
+  .bar-track { background: #E2E8F0; border-radius: 999px; height: 18px; overflow: hidden; display: flex; }
+  .bar-fault { background: #EF4444; height: 100%; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .bar-hit { background: #22C55E; height: 100%; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  .callout-amber {
+    background: #FFFBEB;
+    border-left: 4px solid #D97706;
+    padding: 12px 15px;
+    border-radius: 7px;
+    font-size: 13.5px;
+  }
+  ul.victim-list { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; columns: 2; }
+  @media (max-width: 700px) { ul.victim-list { columns: 1; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="hero-kicker">Simulasi Interaktif Soal UAS 2022 (#4) &amp; UAS 2025 (#4b) + MRU</div>
+    <h1>Penjelasan Khusus Soal 4b: Page Replacement</h1>
+    <p>Klik langkah demi langkah untuk melihat <b>kenapa terjadi Hit atau Page Fault</b>, bagaimana algoritma memilih <b>page korban</b>, dan perbandingan lengkap <b>LRU, Optimal, FIFO, dan MRU</b>.</p>
+  </div>
+
+  <!-- Konfigurasi / Preset -->
+  <div class="card">
+    <div class="card-title">
+      <span>Data Reference String &amp; Jumlah Frame</span>
+      <div class="btn-group">
+        <button class="btn" onclick="loadPreset('uas')">Preset UAS 2022/2025 (4 Frame)</button>
+        <button class="btn" onclick="loadPreset('latihan')">Preset Latihan 2 (3 Frame)</button>
+      </div>
+    </div>
+    <div class="controls-grid">
+      <div class="input-row">
+        <div>
+          <label for="refInput">Reference String (pisahkan koma/spasi)</label>
+          <input id="refInput" type="text" value="1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6">
+        </div>
+        <div>
+          <label for="frameInput">Jumlah Frame</label>
+          <input id="frameInput" type="number" min="1" max="10" value="4">
+        </div>
+        <button class="btn btn-primary" onclick="applyCustom()">Jalankan Simulasi</button>
+      </div>
+      <div id="errorMsg" style="color:#B91C1C;font-size:12.5px;font-weight:700;"></div>
+    </div>
+  </div>
+
+  <!-- Tabs Algoritma -->
+  <div class="tabs" id="algoTabs">
+    <button class="tab active" data-algo="LRU" onclick="selectAlgo('LRU')">1. LRU (Least Recently Used)</button>
+    <button class="tab" data-algo="Optimal" onclick="selectAlgo('Optimal')">2. Optimal (OPT)</button>
+    <button class="tab" data-algo="FIFO" onclick="selectAlgo('FIFO')">3. FIFO (UAS 2022)</button>
+    <button class="tab" data-algo="MRU" onclick="selectAlgo('MRU')">4. MRU (Kisi-Kisi Teman 3)</button>
+    <button class="tab" data-algo="COMPARE" onclick="selectAlgo('COMPARE')">5. Perbandingan Semua</button>
+  </div>
+
+  <!-- Panel Simulasi Utama -->
+  <div id="simPanel" class="card">
+    <div class="walkthrough-bar">
+      <div>
+        <strong id="algoTitle" style="font-size:16px;"></strong>
+        <div id="algoRule" style="font-size:13px;color:var(--muted);"></div>
+      </div>
+      <div class="btn-group">
+        <button class="btn" onclick="stepMove(-1)">&#9664; Sebelumnya</button>
+        <button class="btn" onclick="stepMove(1)">Berikutnya &#9654;</button>
+        <button class="btn btn-primary" id="playBtn" onclick="togglePlay()">&#9654; Putar Otomatis</button>
+        <button class="btn" onclick="resetStep()">&#8634; Awal</button>
+        <button class="btn btn-active" id="modeBtn" onclick="toggleShowAll()">Mode: Tampilkan Semua Kolom</button>
+      </div>
+    </div>
+
+    <div class="summary-grid" id="statsGrid"></div>
+
+    <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">Klik salah satu akses di bawah untuk melompat ke langkah tersebut:</div>
+    <div class="step-pills" id="stepPills"></div>
+
+    <div class="explain-box" id="explainBox"></div>
+
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:4px;">
+      <b>Tabel Langkah Lengkap</b> — Sel <span style="background:var(--orange-cell);color:var(--orange-text);padding:1px 6px;border-radius:4px;font-weight:700;">Oranye</span> = page baru dimuat; <span style="background:var(--fault-bg);color:var(--fault-text);padding:1px 6px;border-radius:4px;font-weight:700;">F</span> = Page Fault; <span style="background:var(--hit-bg);color:var(--hit-text);padding:1px 6px;border-radius:4px;font-weight:700;">H</span> = Hit.
+    </div>
+    <div class="table-wrap" id="matrixWrap"></div>
+
+    <div style="margin-top:14px;">
+      <strong style="font-size:14px;">Daftar Alasan Tiap Penggantian Korban:</strong>
+      <ul class="victim-list" id="victimList"></ul>
+    </div>
+  </div>
+
+  <!-- Panel Perbandingan -->
+  <div id="comparePanel" class="card" style="display:none;">
+    <div class="card-title">Perbandingan Hasil Keempat Algoritma</div>
+    <table class="compare-table" id="compareTable"></table>
+    <div class="callout-amber" style="margin-top:14px;">
+      <b>Kesimpulan untuk Jawaban Ujian Soal 4b:</b><br>
+      Pada soal UAS 2022/2025 (4 frame, 20 akses), <b>Optimal (8 fault)</b> menjadi patokan terbaik karena melihat akses masa depan, diikuti <b>LRU (10 fault)</b> yang menjaga page sering dipakai (1, 2, 3), lalu <b>MRU (13 fault)</b>, dan <b>FIFO (14 fault)</b> paling boros karena membuang page yang masih aktif hanya karena masuk lebih dulu.
+    </div>
+  </div>
+
+  <!-- Catatan Anti-Salah di Ujian -->
+  <div class="card">
+    <div class="card-title">Aturan Emas &amp; Jebakan Ujian Soal 4b</div>
+    <div class="callout-amber">
+      <ul style="margin:0;padding-left:18px;">
+        <li><b>Frame kosong di awal (Ref 1–4):</b> Tetap dihitung sebagai <b>Page Fault (F)</b>, bukan Hit!</li>
+        <li><b>Hit pada LRU vs FIFO:</b> Pada <b>LRU</b> dan <b>MRU</b>, ketika terjadi <b>Hit (H)</b>, catatan "terakhir dipakai" untuk page itu <b>diperbarui</b> ke langkah sekarang. Pada <b>FIFO</b>, Hit <b>tidak mengubah</b> urutan antrean masuk!</li>
+        <li><b>Perbedaan LRU vs MRU:</b> Keduanya melihat ke <b>BELAKANG</b>. <b>LRU</b> membuang yang paling jauh/lama tak dipakai; <b>MRU</b> membuang yang paling baru saja dipakai.</li>
+        <li><b>Optimal:</b> Melihat ke <b>DEPAN</b> pada reference string; jika ada page yang <b>tidak muncul lagi</b> di sisa string, page itu langsung jadi korban pertama.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const ALGO_META = {
+  LRU: {
+    color: "#15803D",
+    title: "LRU (Least Recently Used) — Lihat ke BELAKANG",
+    rule: "Saat frame penuh, buang page yang terakhir dipakai paling lama di belakang. Saat Hit, waktu pakai page diperbarui."
+  },
+  Optimal: {
+    color: "#0F766E",
+    title: "Optimal (OPT) — Lihat ke DEPAN",
+    rule: "Saat frame penuh, buang page yang paling lama baru akan dipakai lagi di depan (atau yang tidak pernah dipakai lagi)."
+  },
+  FIFO: {
+    color: "#1D4ED8",
+    title: "FIFO (First-In First-Out) — Antrean Masuk",
+    rule: "Saat frame penuh, buang page yang paling dulu masuk ke frame. Terjadinya Hit tidak mengubah urutan antrean."
+  },
+  MRU: {
+    color: "#6D28D9",
+    title: "MRU (Most Recently Used) — Kebalikan LRU",
+    rule: "Saat frame penuh, buang page yang paling baru saja dipakai di belakang. Saat Hit, waktu pakai page diperbarui."
+  }
+};
+
+let state = {
+  ref: [1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6],
+  numFrames: 4,
+  algo: "LRU",
+  currentStep: 0,
+  showAll: true,
+  timer: null,
+  results: {}
+};
+
+function simulate(ref, numFrames, algo) {
+  const frames = new Array(numFrames).fill(null);
+  const fifoQueue = [];
+  const lastUsed = {};
+  const enteredAt = {};
+  const columns = [];
+  const victims = [];
+  let faults = 0;
+
+  for (let t = 0; t < ref.length; t++) {
+    const page = ref[t];
+    const framesBefore = [...frames];
+    let hit = false;
+    let changedSlot = null;
+    let victim = null;
+    let actionType = "";
+    let candidates = [];
+
+    if (frames.includes(page)) {
+      hit = true;
+      lastUsed[page] = t;
+      actionType = "HIT";
+    } else {
+      faults++;
+      if (frames.includes(null)) {
+        const slot = frames.indexOf(null);
+        frames[slot] = page;
+        fifoQueue.push(page);
+        enteredAt[page] = t;
+        lastUsed[page] = t;
+        changedSlot = slot;
+        actionType = "COLD_FAULT";
+      } else {
+        actionType = "REPLACE_FAULT";
+        if (algo === "FIFO") {
+          candidates = frames.map(p => ({ page: p, metric: fifoQueue.indexOf(p), label: `Urutan antrean ke-${fifoQueue.indexOf(p) + 1} (masuk di ref #${enteredAt[p] + 1})` }));
+          victim = fifoQueue.shift();
+          fifoQueue.push(page);
+        } else if (algo === "LRU") {
+          candidates = frames.map(p => ({ page: p, metric: lastUsed[p], label: `Terakhir dipakai di ref #${lastUsed[p] + 1} (nilai ${ref[lastUsed[p]]})` }));
+          victim = frames.reduce((a, b) => (lastUsed[a] < lastUsed[b] ? a : b));
+        } else if (algo === "MRU") {
+          candidates = frames.map(p => ({ page: p, metric: lastUsed[p], label: `Terakhir dipakai di ref #${lastUsed[p] + 1}` }));
+          victim = frames.reduce((a, b) => (lastUsed[a] > lastUsed[b] ? a : b));
+        } else if (algo === "Optimal") {
+          const nextUse = (p) => {
+            for (let k = t + 1; k < ref.length; k++) {
+              if (ref[k] === p) return k;
+            }
+            return Infinity;
+          };
+          candidates = frames.map(p => {
+            const nu = nextUse(p);
+            return {
+              page: p,
+              metric: nu,
+              label: nu === Infinity ? "Tidak dipakai lagi di sisa string (∞)" : `Dipakai lagi paling dekat di ref #${nu + 1}`
+            };
+          });
+          victim = frames.reduce((a, b) => (nextUse(a) > nextUse(b) ? a : b));
+        }
+        const slot = frames.indexOf(victim);
+        frames[slot] = page;
+        enteredAt[page] = t;
+        lastUsed[page] = t;
+        changedSlot = slot;
+        const vCand = candidates.find(c => c.page === victim);
+        victims.push({ step: t + 1, ref: page, victim, reason: vCand ? vCand.label : "" });
+      }
+    }
+
+    columns.push({
+      step: t + 1,
+      ref: page,
+      framesBefore,
+      frames: [...frames],
+      hit,
+      changedSlot,
+      victim,
+      actionType,
+      candidates
+    });
+  }
+
+  return {
+    algo,
+    numFrames,
+    totalRefs: ref.length,
+    faults,
+    hits: ref.length - faults,
+    faultRate: ((faults * 100) / ref.length).toFixed(1),
+    columns,
+    victims
+  };
+}
+
+function recomputeAll() {
+  state.results = {
+    LRU: simulate(state.ref, state.numFrames, "LRU"),
+    Optimal: simulate(state.ref, state.numFrames, "Optimal"),
+    FIFO: simulate(state.ref, state.numFrames, "FIFO"),
+    MRU: simulate(state.ref, state.numFrames, "MRU")
+  };
+  if (state.currentStep >= state.ref.length) state.currentStep = 0;
+  render();
+}
+
+function loadPreset(kind) {
+  stopPlay();
+  if (kind === "uas") {
+    document.getElementById("refInput").value = "1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6";
+    document.getElementById("frameInput").value = "4";
+  } else {
+    document.getElementById("refInput").value = "7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1";
+    document.getElementById("frameInput").value = "3";
+  }
+  applyCustom();
+}
+
+function applyCustom() {
+  stopPlay();
+  const raw = document.getElementById("refInput").value;
+  const nums = raw.split(/[\s,;]+/).filter(Boolean).map(x => Number(x));
+  const nf = parseInt(document.getElementById("frameInput").value, 10);
+  const errEl = document.getElementById("errorMsg");
+  if (!nums.length || nums.some(n => !Number.isInteger(n) || n < 0)) {
+    errEl.textContent = "Reference string harus berupa angka bulat >= 0 dipisahkan koma atau spasi.";
+    return;
+  }
+  if (!Number.isInteger(nf) || nf < 1 || nf > 10) {
+    errEl.textContent = "Jumlah frame harus antara 1 dan 10.";
+    return;
+  }
+  errEl.textContent = "";
+  state.ref = nums;
+  state.numFrames = nf;
+  state.currentStep = 0;
+  recomputeAll();
+}
+
+function selectAlgo(algo) {
+  stopPlay();
+  state.algo = algo;
+  document.querySelectorAll("#algoTabs .tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.algo === algo);
+  });
+  render();
+}
+
+function stepMove(delta) {
+  stopPlay();
+  const next = state.currentStep + delta;
+  if (next >= 0 && next < state.ref.length) {
+    state.currentStep = next;
+    render();
+  }
+}
+
+function jumpToStep(idx) {
+  stopPlay();
+  state.currentStep = idx;
+  render();
+}
+
+function resetStep() {
+  stopPlay();
+  state.currentStep = 0;
+  render();
+}
+
+function toggleShowAll() {
+  state.showAll = !state.showAll;
+  const btn = document.getElementById("modeBtn");
+  btn.textContent = state.showAll ? "Mode: Tampilkan Semua Kolom" : "Mode: Bertahap (Langkah Demi Langkah)";
+  btn.classList.toggle("btn-active", state.showAll);
+  render();
+}
+
+function stopPlay() {
+  if (state.timer) {
+    clearInterval(state.timer);
+    state.timer = null;
+  }
+  document.getElementById("playBtn").innerHTML = "&#9654; Putar Otomatis";
+}
+
+function togglePlay() {
+  if (state.timer) {
+    stopPlay();
+    return;
+  }
+  if (state.algo === "COMPARE") selectAlgo("LRU");
+  document.getElementById("playBtn").innerHTML = "&#9208; Jeda";
+  state.timer = setInterval(() => {
+    if (state.currentStep < state.ref.length - 1) {
+      state.currentStep++;
+      render();
+    } else {
+      stopPlay();
+    }
+  }, 1150);
+}
+
+function render() {
+  const isCompare = state.algo === "COMPARE";
+  document.getElementById("simPanel").style.display = isCompare ? "none" : "block";
+  document.getElementById("comparePanel").style.display = isCompare ? "block" : "none";
+
+  if (isCompare) {
+    renderCompare();
+    return;
+  }
+
+  const meta = ALGO_META[state.algo];
+  const res = state.results[state.algo];
+  const col = res.columns[state.currentStep];
+
+  document.getElementById("algoTitle").textContent = meta.title;
+  document.getElementById("algoRule").textContent = meta.rule;
+
+  // Stats
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat"><div class="stat-label">Total Page Fault</div><div class="stat-val" style="color:#B91C1C;">${res.faults}</div></div>
+    <div class="stat"><div class="stat-label">Total Hit</div><div class="stat-val" style="color:#15803D;">${res.hits}</div></div>
+    <div class="stat"><div class="stat-label">Fault Rate</div><div class="stat-val">${res.faultRate}%</div></div>
+    <div class="stat"><div class="stat-label">Langkah Aktif</div><div class="stat-val">${col.step} / ${res.totalRefs}</div></div>
+  `;
+
+  // Step pills
+  document.getElementById("stepPills").innerHTML = res.columns.map((c, idx) => `
+    <div class="pill ${c.hit ? 'hit' : 'fault'} ${idx === state.currentStep ? 'current' : ''}" onclick="jumpToStep(${idx})">
+      <span class="idx">#${c.step}</span>
+      ${c.ref} (${c.hit ? 'H' : 'F'})
+    </div>
+  `).join("");
+
+  // Explanation box
+  const exBox = document.getElementById("explainBox");
+  exBox.className = "explain-box " + (col.hit ? "" : "is-fault");
+  let detailHtml = "";
+  if (col.actionType === "HIT") {
+    const slotIdx = col.framesBefore.indexOf(col.ref) + 1;
+    const note = (state.algo === "LRU" || state.algo === "MRU")
+      ? `Waktu "terakhir dipakai" untuk page <b>${col.ref}</b> diperbarui ke langkah #${col.step}.`
+      : state.algo === "FIFO"
+        ? `Pada FIFO, terjadinya Hit <b>tidak mengubah urutan antrean masuk</b>.`
+        : `Tidak ada penggantian korban.`;
+    detailHtml = `Page <b>${col.ref}</b> sudah berada di <b>Frame ${slotIdx}</b>, sehingga tidak perlu akses disk. ${note}`;
+  } else if (col.actionType === "COLD_FAULT") {
+    detailHtml = `Page <b>${col.ref}</b> belum ada di RAM, tetapi <b>Frame ${col.changedSlot + 1}</b> masih kosong. Page <b>${col.ref}</b> langsung dimuat ke Frame ${col.changedSlot + 1}. <i>(Pengisian frame kosong tetap dihitung Page Fault!)</i>`;
+  } else {
+    const cands = col.candidates.map(c => {
+      const isV = c.page === col.victim;
+      return `<div class="cand-card ${isV ? 'victim' : ''}">
+        <div><b>Page ${c.page}</b> ${isV ? '<span style="color:#DC2626;font-weight:800;">&larr; KORBAN</span>' : ''}</div>
+        <div style="color:#475569;margin-top:2px;">${c.label}</div>
+      </div>`;
+    }).join("");
+    detailHtml = `
+      Page <b>${col.ref}</b> belum ada di RAM dan seluruh ${res.numFrames} frame sudah penuh.
+      Algoritma <b>${state.algo}</b> memilih membuang <b>Page ${col.victim}</b> di <b>Frame ${col.changedSlot + 1}</b> lalu memuat <b>Page ${col.ref}</b>:
+      <div class="candidate-grid">${cands}</div>
+    `;
+  }
+
+  exBox.innerHTML = `
+    <div class="explain-hdr">
+      <div style="font-size:15px;font-weight:800;">Langkah ke-${col.step}: Mengakses Page <code>${col.ref}</code></div>
+      <span class="badge ${col.hit ? 'badge-hit' : 'badge-fault'}">${col.hit ? 'HIT (H)' : 'PAGE FAULT (F)'}</span>
+    </div>
+    <div style="font-size:13.5px;">${detailHtml}</div>
+  `;
+
+  // Matrix table
+  const thCols = res.columns.map((c, idx) => {
+    const dim = (!state.showAll && idx > state.currentStep) ? "dimmed" : "";
+    const act = idx === state.currentStep ? "col-active" : "";
+    return `<th class="clickable ${dim} ${act}" onclick="jumpToStep(${idx})">${c.ref}<div style="font-size:9.5px;font-weight:500;opacity:0.8;">#${c.step}</div></th>`;
+  }).join("");
+
+  const frameRows = [];
+  for (let f = 0; f < res.numFrames; f++) {
+    const tds = res.columns.map((c, idx) => {
+      const hidden = (!state.showAll && idx > state.currentStep);
+      const val = hidden ? "" : (c.frames[f] === null ? "" : c.frames[f]);
+      const isNew = !hidden && !c.hit && c.changedSlot === f;
+      const act = idx === state.currentStep ? "col-active" : "";
+      return `<td class="clickable ${isNew ? 'cell-new' : ''} ${act} ${hidden ? 'dimmed' : ''}" onclick="jumpToStep(${idx})">${val}</td>`;
+    }).join("");
+    frameRows.push(`<tr><th class="rowhead">Frame ${f + 1}</th>${tds}</tr>`);
+  }
+
+  const resTds = res.columns.map((c, idx) => {
+    const hidden = (!state.showAll && idx > state.currentStep);
+    const act = idx === state.currentStep ? "col-active" : "";
+    const cls = hidden ? "" : (c.hit ? "cell-hit" : "cell-fault");
+    return `<td class="clickable ${cls} ${act} ${hidden ? 'dimmed' : ''}" onclick="jumpToStep(${idx})">${hidden ? "" : (c.hit ? "H" : "F")}</td>`;
+  }).join("");
+
+  document.getElementById("matrixWrap").innerHTML = `
+    <table class="matrix">
+      <thead><tr style="background:${meta.color};color:#fff;"><th style="text-align:left;padding-left:10px;">Ref</th>${thCols}</tr></thead>
+      <tbody>${frameRows.join("")}<tr><th class="rowhead">Hasil</th>${resTds}</tr></tbody>
+    </table>
+  `;
+
+  // Victim summary
+  document.getElementById("victimList").innerHTML = res.victims.length
+    ? res.victims.map(v => `<li>Ref #${v.step} (<b>${v.ref}</b>): buang <b>${v.victim}</b> &mdash; ${v.reason}</li>`).join("")
+    : "<li>Tidak ada penggantian korban.</li>";
+}
+
+function renderCompare() {
+  const order = ["Optimal", "LRU", "MRU", "FIFO"];
+  const rows = order.map(algo => {
+    const r = state.results[algo];
+    const fPct = (r.faults * 100 / r.totalRefs).toFixed(1);
+    const hPct = (r.hits * 100 / r.totalRefs).toFixed(1);
+    return `
+      <tr>
+        <td><b>${algo}</b></td>
+        <td style="color:#B91C1C;font-weight:800;">${r.faults}</td>
+        <td style="color:#15803D;font-weight:800;">${r.hits}</td>
+        <td><b>${r.faultRate}%</b></td>
+        <td style="min-width:240px;">
+          <div class="bar-track">
+            <div class="bar-fault" style="width:${fPct}%">${r.faults} F</div>
+            <div class="bar-hit" style="width:${hPct}%">${r.hits} H</div>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+  document.getElementById("compareTable").innerHTML = `
+    <thead>
+      <tr>
+        <th>Algoritma</th>
+        <th>Page Fault</th>
+        <th>Hit</th>
+        <th>Fault Rate</th>
+        <th>Proporsi Fault (Merah) vs Hit (Hijau)</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  `;
+}
+
+recomputeAll();
+</script>
+</body>
+</html>
