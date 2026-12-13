@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembahasan Lengkap UAS Sistem Operasi 2025 (CSA) - UGM</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE6;
+      --border: #E4DED2;
+      --border-strong: #C9C0B0;
+      --text: #1C232B;
+      --muted: #4E5A65;
+      --accent: #1B4D7A;
+      --accent-soft: #E9F1F8;
+      --accent-ink: #FFFFFF;
+      --safe: #166534;
+      --safe-bg: #E8F6EE;
+      --safe-border: #A7DFBE;
+      --danger: #B91C1C;
+      --danger-bg: #FDECEC;
+      --danger-border: #F5B7B7;
+      --warn: #B45309;
+      --warn-bg: #FEF4E0;
+      --warn-border: #F4D28E;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 2px 8px rgba(28, 35, 43, 0.04);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #11161D;
+      --surface: #19212C;
+      --surface-alt: #202A37;
+      --border: #2B3748;
+      --border-strong: #3E4F66;
+      --text: #EEF2F6;
+      --muted: #A3B3C6;
+      --accent: #72B7FF;
+      --accent-soft: #1B2E46;
+      --accent-ink: #0B1522;
+      --safe: #4ADE80;
+      --safe-bg: #122D20;
+      --safe-border: #22543B;
+      --danger: #F87171;
+      --danger-bg: #36171A;
+      --danger-border: #6E272D;
+      --warn: #FBBF24;
+      --warn-bg: #332510;
+      --warn-border: #664818;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a[href], button, summary, select, input, [role="button"], [role="tab"] {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0 22px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.22;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-alt);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+      background-color: var(--accent);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+    }
+
+    /* Sticky Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0;
+      scrollbar-width: thin;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border);
+    }
+
+    /* Main Content */
+    main {
+      padding: 28px 0 56px;
+    }
+
+    section.card-section {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 70px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 24px 0 10px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      margin: 16px 0 8px;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92em;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background-color: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Badges & Status Pills */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+    }
+
+    .badge-accent {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .badge-safe {
+      background-color: var(--safe-bg);
+      color: var(--safe);
+      border: 1px solid var(--safe-border);
+    }
+
+    .badge-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .badge-warn {
+      background-color: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+    }
+
+    .callout-analogy {
+      background-color: var(--accent-soft);
+      border-color: var(--border-strong);
+    }
+
+    .callout-analogy .callout-title {
+      color: var(--accent);
+    }
+
+    .callout-safe {
+      background-color: var(--safe-bg);
+      border-color: var(--safe-border);
+    }
+
+    .callout-safe .callout-title {
+      color: var(--safe);
+    }
+
+    .callout-danger {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .callout-danger .callout-title {
+      color: var(--danger);
+    }
+
+    .callout-warn {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .callout-warn .callout-title {
+      color: var(--warn);
+    }
+
+    /* Prompt Translation Box */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .prompt-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background-color: var(--surface-alt);
+      font-size: 0.94rem;
+    }
+
+    .prompt-box strong.lang-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      background-color: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .t-center {
+      text-align: center;
+    }
+
+    .row-highlight {
+      background-color: var(--accent-soft);
+    }
+
+    .row-safe {
+      background-color: var(--safe-bg);
+    }
+
+    .row-danger {
+      background-color: var(--danger-bg);
+    }
+
+    /* Interactive Panels */
+    .interactive-box {
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin: 16px 0 20px;
+      background-color: var(--surface);
+    }
+
+    .interactive-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .interactive-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-pill {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+    }
+
+    .step-pill.active {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* Banker Live Grid */
+    .banker-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--surface-alt);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .vector-box {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Two-column Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 14px 0;
+    }
+
+    .subcard {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background-color: var(--surface-alt);
+    }
+
+    .subcard h4 {
+      margin-top: 0;
+    }
+
+    /* SVG Diagrams */
+    .svg-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background-color: var(--surface);
+      text-align: center;
+    }
+
+    .svg-card svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    /* SVG theme colors */
+    .svg-node-proc { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+    .svg-node-proc.done { fill: var(--safe-bg); stroke: var(--safe); }
+    .svg-node-proc.active { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 3.5; }
+    .svg-node-proc.dead { fill: var(--danger-bg); stroke: var(--danger); stroke-width: 3; }
+
+    .svg-node-res { fill: var(--surface-alt); stroke: var(--text); stroke-width: 2.2; }
+    .svg-dot { fill: var(--text); }
+    .svg-dot.freed { fill: var(--safe); }
+
+    .svg-label { fill: var(--text); font-family: var(--font-sans); font-weight: 700; font-size: 14px; }
+    .svg-sublabel { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+
+    .svg-edge-req { stroke: var(--danger); stroke-width: 2.4; fill: none; }
+    .svg-edge-assign { stroke: var(--accent); stroke-width: 2.4; fill: none; }
+    .svg-edge-wfg { stroke: var(--text); stroke-width: 2.4; fill: none; }
+    .svg-edge-cycle { stroke: var(--danger); stroke-width: 3.6; stroke-dasharray: 6 3; }
+    .svg-edge-faded { opacity: 0.22; stroke-dasharray: 4 4; }
+
+    /* Memory Partition Bars */
+    .mem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mem-row {
+      display: grid;
+      grid-template-columns: 125px 1fr 110px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .mem-label {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .mem-bar-track {
+      height: 36px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .mem-seg-used {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 1px solid var(--surface);
+      padding: 0 4px;
+    }
+
+    .mem-seg-used.alt {
+      background-color: var(--safe);
+      color: #FFFFFF;
+    }
+
+    .mem-seg-free {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .mem-status {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* 6-step Page Fault Mechanism */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .flow-step {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background-color: var(--surface-alt);
+    }
+
+    .flow-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* Page Replacement Interactive Matrix */
+    .pr-table th, .pr-table td {
+      text-align: center;
+      padding: 7px 6px;
+      min-width: 38px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+
+    .pr-table th.col-label, .pr-table td.col-label {
+      text-align: left;
+      min-width: 82px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      position: sticky;
+      left: 0;
+      background-color: var(--surface-alt);
+      z-index: 2;
+    }
+
+    .pr-col-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: inherit;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      width: 100%;
+      min-height: 36px;
+      border-radius: 4px;
+      padding: 2px;
+    }
+
+    .pr-col-btn:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pr-col-active {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      background-color: var(--accent-soft) !important;
+    }
+
+    .cell-new {
+      background-color: var(--warn-bg);
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .cell-fault {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .cell-hit {
+      background-color: var(--safe-bg);
+      color: var(--safe);
+      font-weight: 700;
+    }
+
+    /* Self-Check Details */
+    details.quiz-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      background-color: var(--surface-alt);
+    }
+
+    details.quiz-item summary {
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 36px;
+    }
+
+    details.quiz-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    details.quiz-item[open] summary::after {
+      content: "-";
+    }
+
+    details.quiz-item .quiz-answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      section.card-section {
+        padding: 20px 16px;
+      }
+      .prompt-grid, .two-col, .flow-grid {
+        grid-template-columns: 1fr;
+      }
+      .mem-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .mem-status {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .top-nav, .header-actions, .no-print {
+        display: none !important;
+      }
+      section.card-section {
+        box-shadow: none !important;
+        border: 1px solid #BBBBBB !important;
+        break-inside: avoid-page;
+      }
+      .interactive-box {
+        border: 1px solid #BBBBBB !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <p class="eyebrow">Ilmu Komputer FMIPA UGM | Open Book Study Guide</p>
+          <h1>Pembahasan Lengkap Soal UAS Sistem Operasi 2025 (CSA)</h1>
+          <p class="meta-row">
+            <span><strong>Dosen:</strong> Drs. Medi, M.Kom</span>
+            <span><strong>Tanggal Ujian:</strong> Rabu, 17 Desember 2025</span>
+            <span><strong>Durasi:</strong> 100 Menit (Open Book)</span>
+            <span><strong>Total Bobot:</strong> 35% (4 Soal)</span>
+          </p>
+        </div>
+        <div class="header-actions no-print">
+          <button type="button" class="btn" id="themeToggle" aria-pressed="false">Mode Gelap</button>
+          <button type="button" class="btn btn-primary" id="printBtn">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="top-nav no-print" aria-label="Navigasi Soal">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="nav-link" href="#ringkasan">Ringkasan 1 Menit</a>
+        <a class="nav-link" href="#soal-1">Soal 1: Banker (10%)</a>
+        <a class="nav-link" href="#soal-2">Soal 2: Deadlock &amp; WFG (7.5%)</a>
+        <a class="nav-link" href="#soal-3">Soal 3: Partisi Memori (7.5%)</a>
+        <a class="nav-link" href="#soal-4">Soal 4: Page Fault &amp; Replacement (10%)</a>
+        <a class="nav-link" href="#cek-paham">Cek Paham Kilat</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- RINGKASAN 1 MENIT -->
+    <section class="card-section" id="ringkasan">
+      <h2>Ringkasan 1 Menit: Peta Jawaban UAS 2025</h2>
+      <p>
+        Halaman ini membahas tuntas seluruh soal dari berkas asli <code>OS UAS - CSA - 2025.pdf.pdf</code>.
+        Semua hitungan sudah diverifikasi dengan simulasi langkah demi langkah agar mudah diikuti bahkan jika baru mulai belajar dari nol.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Topik &amp; Bobot</th>
+              <th>Jawaban Akhir Singkat</th>
+              <th>Rumus / Aturan Kunci</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>1</strong></td>
+              <td>Algoritma Banker (CO-3, 10%)</td>
+              <td>
+                <strong>a)</strong> Tabel Need terisi<br>
+                <strong>b)</strong> <span class="badge badge-safe">SAFE</span> urutan <code>&lt;P4, P1, P5, P2, P3&gt;</code><br>
+                <strong>c)</strong> <span class="badge badge-danger">UNSAFE</span> (ditolak)<br>
+                <strong>d)</strong> <span class="badge badge-danger">UNSAFE</span> (ditolak)
+              </td>
+              <td><code>Need = Max - Allocation</code>; saat proses selesai, <code>Work += Allocation</code> (bukan Max!).</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>2</strong></td>
+              <td>Deadlock RAG &amp; Wait-for Graph (CO-4, 7.5%)</td>
+              <td>
+                <strong>Graf A:</strong> <span class="badge badge-danger">DEADLOCK</span> (P0, P1, P2 macet)<br>
+                <strong>Graf B:</strong> <span class="badge badge-safe">TIDAK DEADLOCK</span> (urutan selesai <code>P2 -&gt; P4 -&gt; P1 -&gt; P3</code>)
+              </td>
+              <td>Multi-instance bersiklus belum tentu deadlock. Simulasikan mulai dari proses yang tidak meminta apa-apa (<code>Request = 0</code>).</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>3</strong></td>
+              <td>Alokasi Partisi Memori (CO-4, 7.5%)</td>
+              <td>
+                <strong>First-Fit:</strong> 426K gagal masuk<br>
+                <strong>Best-Fit:</strong> <span class="badge badge-safe">SEMUA MUAT (Terbaik)</span><br>
+                <strong>Worst-Fit:</strong> 426K gagal masuk
+              </td>
+              <td>Best-Fit menjaga partisi terbesar (<code>600K</code>) tetap utuh sehingga proses terakhir (<code>426K</code>) tertampung.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>4</strong></td>
+              <td>Page Fault &amp; Page Replacement (CO-5, 10%)</td>
+              <td>
+                <strong>4a (5%):</strong> 4 kriteria + 6 langkah mekanisme<br>
+                <strong>4b (5%):</strong> LRU = <span class="badge badge-warn">10 Fault</span> (50%), Optimal = <span class="badge badge-safe">8 Fault</span> (40%)
+              </td>
+              <td>Mengisi frame kosong di awal tetap dihitung <strong>Fault</strong>. LRU lihat ke belakang; Optimal lihat ke depan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SOAL 1: BANKER'S ALGORITHM -->
+    <section class="card-section" id="soal-1">
+      <h2>Soal 1: Algoritma Banker (Deadlock Avoidance) <span class="badge badge-accent">CO-3 | 10%</span></h2>
+
+      <div class="prompt-grid">
+        <div class="prompt-box">
+          <strong class="lang-label">Teks Soal Asli (English)</strong>
+          There are 5 processes (<span class="mono">P1, P2, P3, P4, P5</span>) in the system and 4 resources (<span class="mono">R1, R2, R3, R4</span>), with system snapshots at time <span class="mono">T0</span>.<br>
+          <strong>a)</strong> Calculate the remaining resource needs for all processes (resource need).<br>
+          <strong>b)</strong> Using the Banker's Algorithm, explain whether the system is in a safe or unsafe state.<br>
+          <strong>c)</strong> If process <span class="mono">P3</span> requests <span class="mono">(2, 1, 0, 0)</span> and the request is granted, using the Resource Allocation Algorithm and the Banker's Algorithm, is the system in a safe state?<br>
+          <strong>d)</strong> If process <span class="mono">P3</span> requests <span class="mono">(0, 1, 0, 0)</span> and the request is granted, is the system in a safe state?
+        </div>
+        <div class="prompt-box">
+          <strong class="lang-label">Terjemahan Mudah</strong>
+          Ada 5 proses (<span class="mono">P1..P5</span>) dan 4 jenis resource (<span class="mono">R1..R4</span>) pada waktu awal <span class="mono">T0</span>.<br>
+          <strong>a)</strong> Hitung sisa kebutuhan resource tiap proses (<span class="mono">Need</span>).<br>
+          <strong>b)</strong> Pakai Algoritma Banker, jelaskan apakah sistem saat ini dalam keadaan aman (<em>safe</em>) atau tidak aman (<em>unsafe</em>).<br>
+          <strong>c)</strong> Jika <span class="mono">P3</span> meminta <span class="mono">(2, 1, 0, 0)</span> dan dikabulkan, apakah sistem tetap <em>safe</em>?<br>
+          <strong>d)</strong> Jika <span class="mono">P3</span> meminta <span class="mono">(0, 1, 0, 0)</span> dan dikabulkan (dari kondisi awal <span class="mono">T0</span>), apakah sistem tetap <em>safe</em>?
+        </div>
+      </div>
+
+      <div class="callout callout-analogy">
+        <p class="callout-title">Analogi 30 Detik: Bankir dan Brankas</p>
+        <p style="margin-bottom:0;">
+          Bayangkan OS sebagai <strong>bankir</strong> yang hanya punya uang tunai di brankas sebanyak <strong>Available</strong>.
+          Setiap nasabah (proses) sudah meminjam sebagian uang (<strong>Allocation</strong>) dan sejak awal menyatakan batas maksimal total pinjaman yang mungkin ia butuhkan agar proyeknya selesai (<strong>Maximum Claim</strong>).
+          Artinya, sisa uang yang masih harus ia pinjam untuk selesai adalah <strong>Need = Max - Allocation</strong>.
+          Bankir hanya boleh meminjamkan uang jika ada urutan giliran agar semua nasabah bisa selesai satu per satu dan mengembalikan uang pinjamannya ke brankas (<strong>Safe State</strong>).
+        </p>
+      </div>
+
+      <h3>Data Awal Sistem (Snapshot T0) &amp; Jawaban 1(a): Menghitung Need</h3>
+      <p>Rumus wajib: <span class="mono"><strong>Need[i] = Maximum Claim[i] - Allocation[i]</strong></span> (dikurangi kolom demi kolom untuk R1, R2, R3, R4).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Proses</th>
+              <th>Allocation<br><span class="mono">(R1 R2 R3 R4)</span></th>
+              <th>Maximum Claim<br><span class="mono">(R1 R2 R3 R4)</span></th>
+              <th>Hitungan <span class="mono">Max - Alloc</span></th>
+              <th>Need (Jawaban 1a)<br><span class="mono">(R1 R2 R3 R4)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>P1</strong></td>
+              <td class="mono">0 0 1 2</td>
+              <td class="mono">0 0 3 2</td>
+              <td class="mono">(0-0, 0-0, 3-1, 2-2)</td>
+              <td class="mono"><strong>(0, 0, 2, 0)</strong></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>P2</strong></td>
+              <td class="mono">2 0 0 0</td>
+              <td class="mono">2 7 5 0</td>
+              <td class="mono">(2-2, 7-0, 5-0, 0-0)</td>
+              <td class="mono"><strong>(0, 7, 5, 0)</strong></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>P3</strong></td>
+              <td class="mono">0 0 3 4</td>
+              <td class="mono">6 6 5 6</td>
+              <td class="mono">(6-0, 6-0, 5-3, 6-4)</td>
+              <td class="mono"><strong>(6, 6, 2, 2)</strong></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>P4</strong></td>
+              <td class="mono">2 3 5 4</td>
+              <td class="mono">4 3 5 6</td>
+              <td class="mono">(4-2, 3-3, 5-5, 6-4)</td>
+              <td class="mono"><strong>(2, 0, 0, 2)</strong></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>P5</strong></td>
+              <td class="mono">0 3 3 2</td>
+              <td class="mono">0 6 5 2</td>
+              <td class="mono">(0-0, 6-3, 5-3, 2-2)</td>
+              <td class="mono"><strong>(0, 3, 2, 0)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Available Awal (T0):</strong> <span class="mono"><strong>(2, 1, 0, 3)</strong></span> untuk <span class="mono">(R1, R2, R3, R4)</span>.</p>
+
+      <h3>Jawaban 1(b): Cek Safe atau Unsafe (Simulasi Interaktif)</h3>
+      <p>
+        Aturan main: mulai dengan <span class="mono">Work = Available = (2, 1, 0, 3)</span>. Cari proses yang belum selesai yang seluruh kolom <span class="mono">Need &lt;= Work</span>.
+        Jika ketemu, proses itu jalan sampai selesai lalu melepaskan resource yang sedang dipegangnya: <span class="mono">Work = Work + Allocation</span>.
+      </p>
+
+      <div class="interactive-box" id="bankerSimBox">
+        <div class="interactive-header">
+          <p class="interactive-title">Simulasi Interaktif Safety Algorithm (Soal 1b)</p>
+          <div class="controls-row no-print">
+            <button type="button" class="btn btn-sm" id="bankerPrev">Sebelumnya</button>
+            <button type="button" class="btn btn-sm btn-primary" id="bankerNext">Langkah Berikutnya</button>
+            <button type="button" class="btn btn-sm" id="bankerReset">Reset</button>
+          </div>
+        </div>
+        <div class="step-pills no-print" id="bankerPills"></div>
+        <div class="banker-status-bar">
+          <div>
+            <span style="font-size:0.86rem; color:var(--muted); display:block;">Brankas Saat Ini (Work):</span>
+            <span class="vector-box" id="bankerWorkDisplay">(2, 1, 0, 3)</span>
+          </div>
+          <div>
+            <span style="font-size:0.86rem; color:var(--muted); display:block;">Urutan Aman (Safe Sequence):</span>
+            <span class="vector-box" id="bankerSeqDisplay">Belum ada</span>
+          </div>
+        </div>
+        <p id="bankerExplain" style="font-weight:600; margin-bottom:12px;"></p>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Proses</th>
+                <th>Need</th>
+                <th>Allocation</th>
+                <th>Cek <span class="mono">Need &lt;= Work</span></th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bankerLiveBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h4>Tabel Ringkasan Lengkap Langkah 1(b) (Siap Tulis di Lembar Ujian)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Langkah</th>
+              <th>Proses Dipilih</th>
+              <th>Cek Syarat <span class="mono">Need &lt;= Work</span></th>
+              <th>Work Sebelum</th>
+              <th>Work Sesudah (<span class="mono">+ Allocation</span>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono t-center">1</td>
+              <td class="mono"><strong>P4</strong></td>
+              <td class="mono">(2,0,0,2) &lt;= (2,1,0,3) [YA]</td>
+              <td class="mono">(2, 1, 0, 3)</td>
+              <td class="mono">+(2,3,5,4) = <strong>(4, 4, 5, 7)</strong></td>
+            </tr>
+            <tr>
+              <td class="mono t-center">2</td>
+              <td class="mono"><strong>P1</strong></td>
+              <td class="mono">(0,0,2,0) &lt;= (4,4,5,7) [YA]</td>
+              <td class="mono">(4, 4, 5, 7)</td>
+              <td class="mono">+(0,0,1,2) = <strong>(4, 4, 6, 9)</strong></td>
+            </tr>
+            <tr>
+              <td class="mono t-center">3</td>
+              <td class="mono"><strong>P5</strong></td>
+              <td class="mono">(0,3,2,0) &lt;= (4,4,6,9) [YA]</td>
+              <td class="mono">(4, 4, 6, 9)</td>
+              <td class="mono">+(0,3,3,2) = <strong>(4, 7, 9, 11)</strong></td>
+            </tr>
+            <tr>
+              <td class="mono t-center">4</td>
+              <td class="mono"><strong>P2</strong></td>
+              <td class="mono">(0,7,5,0) &lt;= (4,7,9,11) [YA]</td>
+              <td class="mono">(4, 7, 9, 11)</td>
+              <td class="mono">+(2,0,0,0) = <strong>(6, 7, 9, 11)</strong></td>
+            </tr>
+            <tr>
+              <td class="mono t-center">5</td>
+              <td class="mono"><strong>P3</strong></td>
+              <td class="mono">(6,6,2,2) &lt;= (6,7,9,11) [YA]</td>
+              <td class="mono">(6, 7, 9, 11)</td>
+              <td class="mono">+(0,0,3,4) = <strong>(6, 7, 12, 15)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-safe">
+        <p class="callout-title">Kesimpulan 1(b): SAFE STATE</p>
+        <p style="margin-bottom:0;">
+          Karena kelima proses dapat diselesaikan hingga seluruhnya berstatus <code>Finish = true</code>, sistem berada pada <strong>SAFE STATE</strong> dengan salah satu <em>safe sequence</em>: <span class="mono"><strong>&lt;P4, P1, P5, P2, P3&gt;</strong></span>.
+          (Catatan: jika kamu memilih urutan lain yang juga valid seperti <span class="mono">&lt;P4, P5, P1, P2, P3&gt;</span>, itu tetap benar selama setiap langkah memenuhi <span class="mono">Need &lt;= Work</span>).
+        </p>
+      </div>
+
+      <h3>Jawaban 1(c) &amp; 1(d): Menguji Permintaan Baru (Resource-Request Algorithm)</h3>
+      <p>
+        <strong>Penting:</strong> Soal <strong>1(c)</strong> dan <strong>1(d)</strong> masing-masing diuji dari kondisi awal <strong>T0</strong> (bukan berurutan setelah 1c, karena 1c akhirnya ditolak).
+      </p>
+
+      <div class="two-col">
+        <div class="subcard">
+          <h4>1(c) P3 meminta <span class="mono">(2, 1, 0, 0)</span></h4>
+          <ol>
+            <li><strong>Cek Batas Klaim:</strong> <span class="mono">Req (2,1,0,0) &lt;= Need[P3] (6,6,2,2)</span> (Lolos)</li>
+            <li><strong>Cek Stok Tersedia:</strong> <span class="mono">Req (2,1,0,0) &lt;= Available (2,1,0,3)</span> (Lolos)</li>
+            <li><strong>Pura-pura Dikabulkan:</strong>
+              <ul>
+                <li><span class="mono">Available = (2,1,0,3) - (2,1,0,0) = <strong>(0, 0, 0, 3)</strong></span></li>
+                <li><span class="mono">Alloc[P3] = (0,0,3,4) + (2,1,0,0) = (2, 1, 3, 4)</span></li>
+                <li><span class="mono">Need[P3] = (6,6,2,2) - (2,1,0,0) = (4, 5, 2, 2)</span></li>
+              </ul>
+            </li>
+            <li><strong>Uji Safety (<span class="mono">Work = (0, 0, 0, 3)</span>):</strong>
+              <ul>
+                <li>P1 butuh <span class="mono">R3=2 &gt; 0</span> (gagal)</li>
+                <li>P2 butuh <span class="mono">R2=7 &gt; 0</span> (gagal)</li>
+                <li>P3 butuh <span class="mono">R1=4 &gt; 0</span> (gagal)</li>
+                <li>P4 butuh <span class="mono">R1=2 &gt; 0</span> (gagal)</li>
+                <li>P5 butuh <span class="mono">R2=3 &gt; 0</span> (gagal)</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="callout callout-danger" style="margin-bottom:0;">
+            <p class="callout-title">Kesimpulan 1(c): UNSAFE STATE (DITOLAK)</p>
+            <p style="margin-bottom:0;">Tidak ada satu pun proses yang bisa jalan. Sistem masuk <strong>UNSAFE STATE</strong> sehingga permintaan <span class="mono">(2,1,0,0)</span> ditolak, keadaan dikembalikan ke T0, dan P3 harus menunggu.</p>
+          </div>
+        </div>
+
+        <div class="subcard">
+          <h4>1(d) P3 meminta <span class="mono">(0, 1, 0, 0)</span></h4>
+          <ol>
+            <li><strong>Cek Batas Klaim:</strong> <span class="mono">Req (0,1,0,0) &lt;= Need[P3] (6,6,2,2)</span> (Lolos)</li>
+            <li><strong>Cek Stok Tersedia:</strong> <span class="mono">Req (0,1,0,0) &lt;= Available (2,1,0,3)</span> (Lolos)</li>
+            <li><strong>Pura-pura Dikabulkan:</strong>
+              <ul>
+                <li><span class="mono">Available = (2,1,0,3) - (0,1,0,0) = <strong>(2, 0, 0, 3)</strong></span></li>
+                <li><span class="mono">Alloc[P3] = (0,0,3,4) + (0,1,0,0) = (0, 1, 3, 4)</span></li>
+                <li><span class="mono">Need[P3] = (6,6,2,2) - (0,1,0,0) = (6, 5, 2, 2)</span></li>
+              </ul>
+            </li>
+            <li><strong>Uji Safety (<span class="mono">Work = (2, 0, 0, 3)</span>):</strong>
+              <ul>
+                <li><strong>P4</strong> jalan: <span class="mono">(2,0,0,2) &lt;= (2,0,0,3)</span> -> <span class="mono">Work = (4, 3, 5, 7)</span></li>
+                <li><strong>P1</strong> jalan: <span class="mono">(0,0,2,0) &lt;= (4,3,5,7)</span> -> <span class="mono">Work = (4, 3, 6, 9)</span></li>
+                <li><strong>P5</strong> jalan: <span class="mono">(0,3,2,0) &lt;= (4,3,6,9)</span> -> <span class="mono">Work = (4, 6, 9, 11)</span></li>
+                <li><strong>Buntu!</strong> Tersisa P2 butuh <span class="mono">R2=7 &gt; 6</span> (gagal) dan P3 butuh <span class="mono">R1=6 &gt; 4</span> (gagal).</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="callout callout-danger" style="margin-bottom:0;">
+            <p class="callout-title">Kesimpulan 1(d): UNSAFE STATE (DITOLAK)</p>
+            <p style="margin-bottom:0;">Meski awalnya P4, P1, P5 bisa selesai, unit <span class="mono">R2</span> yang tersisa (<span class="mono">6</span>) tidak cukup memenuhi P2 (butuh <span class="mono">7</span>) dan <span class="mono">R1</span> (<span class="mono">4</span>) kurang untuk P3 (butuh <span class="mono">6</span>). Sistem <strong>UNSAFE</strong>, request ditolak.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <p class="callout-title">3 Jebakan Paling Sering di Soal Banker</p>
+        <ul style="margin-bottom:0;">
+          <li><strong>Jebakan 1:</strong> Menambahkan <code>Max</code> ke <code>Work</code> saat proses selesai. Yang dikembalikan proses ke sistem hanyalah yang sedang ia pegang (<code>Allocation</code>).</li>
+          <li><strong>Jebakan 2:</strong> Langsung bilang "AMAN / DISETUJUI" hanya karena melihat <span class="mono">Request &lt;= Available</span>. Soal 1(c) dan 1(d) membuktikan stok cukup belum tentu aman!</li>
+          <li><strong>Jebakan 3:</strong> Lupa mengurangi <span class="mono">Need[P3]</span> saat pura-pura mengabulkan permintaan di langkah 3.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SOAL 2: DEADLOCK RAG & WAIT-FOR GRAPH -->
+    <section class="card-section" id="soal-2">
+      <h2>Soal 2: Resource Allocation Graph &amp; Wait-for Graph <span class="badge badge-accent">CO-4 | 7.5%</span></h2>
+
+      <div class="prompt-grid">
+        <div class="prompt-box">
+          <strong class="lang-label">Teks Soal Asli (English)</strong>
+          Resource allocation by the Operating System is illustrated in the following graphs (Graf A and Graf B):<br>
+          <strong>a)</strong> Do Graph A and Graph B result in a deadlock? Prove your answer! (4%)<br>
+          <strong>b)</strong> Construct the wait-for graph for both graphs! (3.5%)
+        </div>
+        <div class="prompt-box">
+          <strong class="lang-label">Terjemahan Mudah</strong>
+          Pengalokasian sumber daya oleh Sistem Operasi digambarkan pada Graf A dan Graf B.<br>
+          <strong>a)</strong> Apakah Graf A dan Graf B mengakibatkan deadlock? Buktikan jawabanmu! (4%)<br>
+          <strong>b)</strong> Buatlah <em>Wait-for Graph</em> untuk kedua graf tersebut! (3.5%)
+        </div>
+      </div>
+
+      <div class="callout callout-analogy">
+        <p class="callout-title">3 Aturan Emas Membaca Graf RAG</p>
+        <ul style="margin-bottom:0;">
+          <li><strong>Arah Panah:</strong> Panah keluar dari Lingkaran (<span class="mono">P -&gt; R</span>) artinya <strong>MINTA</strong> (sedang menunggu). Panah keluar dari titik dalam Kotak (<span class="mono">R -&gt; P</span>) artinya <strong>PEGANG</strong> (sudah dialokasikan).</li>
+          <li><strong>Titik di Dalam Kotak:</strong> Menunjukkan jumlah unit (<em>instance</em>) resource yang dimiliki tipe tersebut.</li>
+          <li><strong>Aturan Siklus:</strong> Tidak ada siklus = pasti bebas deadlock. Ada siklus + semua resource 1 titik = pasti deadlock. <strong>Ada siklus + ada kotak berisi 2 titik atau lebih = BELUM TENTU deadlock, wajib simulasi!</strong></li>
+        </ul>
+      </div>
+
+      <!-- GRAF A -->
+      <h3>Pembahasan Graf A: DEADLOCK</h3>
+      <div class="two-col">
+        <div class="svg-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.95rem;">Resource-Allocation Graph (Graf A)</strong>
+            <button type="button" class="btn btn-sm no-print" id="toggleCycleA">Sorot Siklus Deadlock</button>
+          </div>
+          <svg viewBox="0 0 420 270" width="420" height="270" role="img" aria-label="Diagram Resource Allocation Graph Graf A">
+            <defs>
+              <marker id="arr-req-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#B91C1C"></path>
+              </marker>
+              <marker id="arr-asg-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#1B4D7A"></path>
+              </marker>
+            </defs>
+            <!-- Resource Boxes -->
+            <rect x="115" y="25" width="46" height="44" rx="4" class="svg-node-res"></rect>
+            <text x="138" y="18" text-anchor="middle" class="svg-label">R0</text>
+            <circle cx="138" cy="47" r="4.5" class="svg-dot"></circle>
+
+            <rect x="255" y="25" width="46" height="44" rx="4" class="svg-node-res"></rect>
+            <text x="278" y="18" text-anchor="middle" class="svg-label">R1</text>
+            <circle cx="278" cy="47" r="4.5" class="svg-dot"></circle>
+
+            <rect x="115" y="195" width="46" height="48" rx="4" class="svg-node-res"></rect>
+            <text x="138" y="260" text-anchor="middle" class="svg-label">R2 (2 unit)</text>
+            <circle cx="138" cy="211" r="4.5" class="svg-dot"></circle>
+            <circle cx="138" cy="229" r="4.5" class="svg-dot"></circle>
+
+            <rect x="255" y="195" width="46" height="48" rx="4" class="svg-node-res"></rect>
+            <text x="278" y="260" text-anchor="middle" class="svg-label">R3</text>
+            <circle cx="278" cy="219" r="4.5" class="svg-dot"></circle>
+
+            <!-- Process Nodes -->
+            <circle cx="62" cy="132" r="24" class="svg-node-proc dead"></circle>
+            <text x="62" y="137" text-anchor="middle" class="svg-label">P0</text>
+
+            <circle cx="208" cy="132" r="24" class="svg-node-proc dead"></circle>
+            <text x="208" y="137" text-anchor="middle" class="svg-label">P1</text>
+
+            <circle cx="354" cy="132" r="24" class="svg-node-proc dead"></circle>
+            <text x="354" y="137" text-anchor="middle" class="svg-label">P2</text>
+
+            <!-- Request Edges (P -> R) -->
+            <line id="ga-e1" x1="78" y1="112" x2="115" y2="68" class="svg-edge-req" marker-end="url(#arr-req-a)"></line>
+            <line id="ga-e3" x1="224" y1="112" x2="257" y2="69" class="svg-edge-req" marker-end="url(#arr-req-a)"></line>
+            <line id="ga-e5" x1="331" y1="142" x2="165" y2="212" class="svg-edge-req" marker-end="url(#arr-req-a)"></line>
+
+            <!-- Assignment Edges (R -> P) -->
+            <line id="ga-e2" x1="138" y1="47" x2="191" y2="113" class="svg-edge-assign" marker-end="url(#arr-asg-a)"></line>
+            <line id="ga-e4" x1="278" y1="47" x2="336" y2="113" class="svg-edge-assign" marker-end="url(#arr-asg-a)"></line>
+            <line id="ga-e6" x1="138" y1="211" x2="79" y2="152" class="svg-edge-assign" marker-end="url(#arr-asg-a)"></line>
+            <line id="ga-e7" x1="138" y1="229" x2="192" y2="152" class="svg-edge-assign" marker-end="url(#arr-asg-a)"></line>
+            <line id="ga-e8" x1="278" y1="219" x2="338" y2="152" class="svg-edge-assign" marker-end="url(#arr-asg-a)"></line>
+          </svg>
+          <p class="svg-caption">Merah = Request (<span class="mono">P-&gt;R</span>) | Biru = Assignment (<span class="mono">R-&gt;P</span>). Semua unit habis terpakai.</p>
+        </div>
+
+        <div class="svg-card">
+          <strong style="font-size:0.95rem; display:block; margin-bottom:8px;">Wait-for Graph (Graf A) - Jawaban 2(b)</strong>
+          <svg viewBox="0 0 360 230" width="360" height="230" role="img" aria-label="Wait-for Graph Graf A">
+            <defs>
+              <marker id="arr-wfg-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#B91C1C"></path>
+              </marker>
+            </defs>
+            <circle cx="80" cy="170" r="26" class="svg-node-proc dead"></circle>
+            <text x="80" y="175" text-anchor="middle" class="svg-label">P0</text>
+
+            <circle cx="280" cy="170" r="26" class="svg-node-proc dead"></circle>
+            <text x="280" y="175" text-anchor="middle" class="svg-label">P1</text>
+
+            <circle cx="180" cy="52" r="26" class="svg-node-proc dead"></circle>
+            <text x="180" y="57" text-anchor="middle" class="svg-label">P2</text>
+
+            <!-- P0 -> P1 -->
+            <line x1="108" y1="170" x2="250" y2="170" class="svg-edge-req" marker-end="url(#arr-wfg-a)"></line>
+            <!-- P1 -> P2 -->
+            <path d="M 272 144 Q 248 92 206 66" class="svg-edge-req" marker-end="url(#arr-wfg-a)"></path>
+            <!-- P2 -> P0 -->
+            <line x1="162" y1="73" x2="98" y2="147" class="svg-edge-req" marker-end="url(#arr-wfg-a)"></line>
+            <!-- P2 -> P1 -->
+            <path d="M 192 77 Q 222 126 258 154" class="svg-edge-wfg" stroke-dasharray="5 3" marker-end="url(#arr-wfg-a)"></path>
+          </svg>
+          <p class="svg-caption">
+            Panah: <span class="mono">P0-&gt;P1</span>, <span class="mono">P1-&gt;P2</span>, <span class="mono">P2-&gt;P0</span>, dan <span class="mono">P2-&gt;P1</span>.<br>
+            Terdapat siklus tertutup <span class="mono">P0 -&gt; P1 -&gt; P2 -&gt; P0</span> (dan <span class="mono">P1 -&gt; P2 -&gt; P1</span>).
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Proses</th>
+              <th>Allocation (Yang Dipegang)</th>
+              <th>Request (Yang Diminta)</th>
+              <th>Keterangan Wait-for Graph</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>P0</strong></td>
+              <td class="mono">(0, 0, 1, 0) [R2]</td>
+              <td class="mono">(1, 0, 0, 0) [R0]</td>
+              <td>P0 menunggu R0 yang dipegang P1 -&gt; panah <span class="mono">P0 -&gt; P1</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>P1</strong></td>
+              <td class="mono">(1, 0, 1, 0) [R0, R2]</td>
+              <td class="mono">(0, 1, 0, 0) [R1]</td>
+              <td>P1 menunggu R1 yang dipegang P2 -&gt; panah <span class="mono">P1 -&gt; P2</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>P2</strong></td>
+              <td class="mono">(0, 1, 0, 1) [R1, R3]</td>
+              <td class="mono">(0, 0, 1, 0) [R2]</td>
+              <td>P2 menunggu R2 yang 2 unitnya dipegang P0 &amp; P1 -&gt; panah <span class="mono">P2 -&gt; P0</span> dan <span class="mono">P2 -&gt; P1</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-danger">
+        <p class="callout-title">Bukti &amp; Kesimpulan Graf A: DEADLOCK</p>
+        <p style="margin-bottom:0;">
+          Total instance <span class="mono">(R0, R1, R2, R3) = (1, 1, 2, 1)</span> semuanya sudah habis dialokasikan sehingga <span class="mono">Available = (0, 0, 0, 0)</span>.
+          Saat simulasi deteksi dengan <span class="mono">Work = (0, 0, 0, 0)</span>, tidak ada satu pun proses yang memenuhi <span class="mono">Request &lt;= Work</span>.
+          Kedua instance <span class="mono">R2</span> dipegang oleh <span class="mono">P0</span> dan <span class="mono">P1</span> yang juga sama-sama terblokir dalam siklus <span class="mono">P0 -&gt; R0 -&gt; P1 -&gt; R1 -&gt; P2 -&gt; R2 -&gt; P0</span>.
+          Jadi, seluruh proses (<span class="mono">P0, P1, P2</span>) mengalami <strong>DEADLOCK</strong>.
+        </p>
+      </div>
+
+      <!-- GRAF B -->
+      <h3>Pembahasan Graf B: TIDAK DEADLOCK (Jebakan Multi-Instance!)</h3>
+      <p>
+        Pada Graf B terlihat siklus di tengah (<span class="mono">P1 -&gt; R1 -&gt; P3 -&gt; R2 -&gt; P1</span>), <strong>tetapi jangan tertipu!</strong>
+        Baik <span class="mono">R1</span> maupun <span class="mono">R2</span> punya <strong>2 instance</strong>. Lihatlah proses di sebelah kanan atas (<span class="mono">P2</span>) dan kanan bawah (<span class="mono">P4</span>): keduanya tidak meminta resource apa pun!
+        Gunakan stepper di bawah untuk melihat bagaimana sistem terbebas dari deadlock.
+      </p>
+
+      <div class="interactive-box" id="grafBSimBox">
+        <div class="interactive-header">
+          <p class="interactive-title">Simulasi Interaktif Deteksi Deadlock (Graf B)</p>
+          <div class="controls-row no-print">
+            <button type="button" class="btn btn-sm" id="gbPrev">Sebelumnya</button>
+            <button type="button" class="btn btn-sm btn-primary" id="gbNext">Langkah Berikutnya</button>
+            <button type="button" class="btn btn-sm" id="gbReset">Reset</button>
+          </div>
+        </div>
+        <div class="step-pills no-print" id="gbPills"></div>
+        <div class="banker-status-bar">
+          <div>
+            <span style="font-size:0.86rem; color:var(--muted); display:block;">Resource Bebas (Work [R1, R2]):</span>
+            <span class="vector-box" id="gbWorkDisplay">(0, 0)</span>
+          </div>
+          <div>
+            <span style="font-size:0.86rem; color:var(--muted); display:block;">Proses Selesai:</span>
+            <span class="vector-box" id="gbSeqDisplay">Belum ada</span>
+          </div>
+        </div>
+        <p id="gbExplain" style="font-weight:600; margin-bottom:12px;"></p>
+
+        <div class="two-col" style="margin-bottom:0;">
+          <div class="svg-card">
+            <strong style="font-size:0.95rem; display:block; margin-bottom:8px;">Resource-Allocation Graph (Graf B)</strong>
+            <svg viewBox="0 0 420 270" width="420" height="270" role="img" aria-label="Diagram Resource Allocation Graph Graf B">
+              <defs>
+                <marker id="arr-req-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="#B91C1C"></path>
+                </marker>
+                <marker id="arr-asg-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="#1B4D7A"></path>
+                </marker>
+              </defs>
+              <!-- Resource Boxes -->
+              <rect x="172" y="34" width="52" height="52" rx="4" class="svg-node-res"></rect>
+              <text x="198" y="24" text-anchor="middle" class="svg-label">R1 (2 unit)</text>
+              <circle id="gb-r1-d1" cx="198" cy="51" r="4.5" class="svg-dot"></circle>
+              <circle id="gb-r1-d2" cx="198" cy="70" r="4.5" class="svg-dot"></circle>
+
+              <rect x="172" y="182" width="52" height="52" rx="4" class="svg-node-res"></rect>
+              <text x="198" y="254" text-anchor="middle" class="svg-label">R2 (2 unit)</text>
+              <circle id="gb-r2-d1" cx="198" cy="199" r="4.5" class="svg-dot"></circle>
+              <circle id="gb-r2-d2" cx="198" cy="218" r="4.5" class="svg-dot"></circle>
+
+              <!-- Process Nodes -->
+              <circle id="gb-node-P1" cx="68" cy="135" r="24" class="svg-node-proc"></circle>
+              <text x="68" y="140" text-anchor="middle" class="svg-label">P1</text>
+
+              <circle id="gb-node-P2" cx="350" cy="48" r="24" class="svg-node-proc"></circle>
+              <text x="350" y="53" text-anchor="middle" class="svg-label">P2</text>
+
+              <circle id="gb-node-P3" cx="350" cy="135" r="24" class="svg-node-proc"></circle>
+              <text x="350" y="140" text-anchor="middle" class="svg-label">P3</text>
+
+              <circle id="gb-node-P4" cx="350" cy="222" r="24" class="svg-node-proc"></circle>
+              <text x="350" y="227" text-anchor="middle" class="svg-label">P4</text>
+
+              <!-- Request Edges -->
+              <line id="gb-e-p1r1" x1="87" y1="119" x2="169" y2="66" class="svg-edge-req" marker-end="url(#arr-req-b)"></line>
+              <line id="gb-e-p3r2" x1="328" y1="146" x2="227" y2="198" class="svg-edge-req" marker-end="url(#arr-req-b)"></line>
+
+              <!-- Assignment Edges -->
+              <line id="gb-e-r1p2" x1="198" y1="51" x2="322" y2="48" class="svg-edge-assign" marker-end="url(#arr-asg-b)"></line>
+              <line id="gb-e-r1p3" x1="198" y1="70" x2="326" y2="124" class="svg-edge-assign" marker-end="url(#arr-asg-b)"></line>
+              <line id="gb-e-r2p1" x1="198" y1="199" x2="88" y2="151" class="svg-edge-assign" marker-end="url(#arr-asg-b)"></line>
+              <line id="gb-e-r2p4" x1="198" y1="218" x2="322" y2="222" class="svg-edge-assign" marker-end="url(#arr-asg-b)"></line>
+            </svg>
+            <p class="svg-caption">P2 dan P4 tidak punya panah Request keluar, sehingga pasti selesai lebih dulu.</p>
+          </div>
+
+          <div class="svg-card">
+            <strong style="font-size:0.95rem; display:block; margin-bottom:8px;">Wait-for Graph (Graf B) - Jawaban 2(b)</strong>
+            <svg viewBox="0 0 360 230" width="360" height="230" role="img" aria-label="Wait-for Graph Graf B">
+              <defs>
+                <marker id="arr-wfg-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="#1C232B"></path>
+                </marker>
+              </defs>
+              <circle cx="75" cy="115" r="24" class="svg-node-proc"></circle>
+              <text x="75" y="120" text-anchor="middle" class="svg-label">P1</text>
+
+              <circle cx="195" cy="115" r="24" class="svg-node-proc"></circle>
+              <text x="195" y="120" text-anchor="middle" class="svg-label">P3</text>
+
+              <circle cx="305" cy="48" r="24" class="svg-node-proc done"></circle>
+              <text x="305" y="53" text-anchor="middle" class="svg-label">P2</text>
+
+              <circle cx="305" cy="182" r="24" class="svg-node-proc done"></circle>
+              <text x="305" y="187" text-anchor="middle" class="svg-label">P4</text>
+
+              <!-- P1 -> P2 -->
+              <path d="M 96 101 Q 185 45 278 48" class="svg-edge-wfg" marker-end="url(#arr-wfg-b)"></path>
+              <!-- P1 -> P3 -->
+              <path d="M 98 106 Q 135 90 171 106" class="svg-edge-wfg" marker-end="url(#arr-wfg-b)"></path>
+              <!-- P3 -> P1 -->
+              <path d="M 171 124 Q 135 140 98 124" class="svg-edge-wfg" marker-end="url(#arr-wfg-b)"></path>
+              <!-- P3 -> P4 -->
+              <line x1="215" y1="128" x2="281" y2="168" class="svg-edge-wfg" marker-end="url(#arr-wfg-b)"></line>
+            </svg>
+            <p class="svg-caption">
+              Panah: <span class="mono">P1-&gt;P2</span>, <span class="mono">P1-&gt;P3</span>, <span class="mono">P3-&gt;P1</span>, <span class="mono">P3-&gt;P4</span>.<br>
+              P2 &amp; P4 tidak punya panah keluar (bebas menunggu), lalu melepas resource.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h4>Tabel Pembuktian Lengkap Graf B</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Proses</th>
+              <th>Allocation <span class="mono">(R1, R2)</span></th>
+              <th>Request <span class="mono">(R1, R2)</span></th>
+              <th>Langkah Eksekusi &amp; Work</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>P1</strong></td>
+              <td class="mono">(0, 1) [R2]</td>
+              <td class="mono">(1, 0) [R1]</td>
+              <td>Langkah 3: butuh R1=1 &lt;= Work (1,1) -&gt; selesai, lepas R2 -&gt; <span class="mono">Work = (1, 2)</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>P2</strong></td>
+              <td class="mono">(1, 0) [R1]</td>
+              <td class="mono">(0, 0) [Tidak ada]</td>
+              <td>Langkah 1: tak minta apa pun -&gt; selesai, lepas R1 -&gt; <span class="mono">Work = (1, 0)</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>P3</strong></td>
+              <td class="mono">(1, 0) [R1]</td>
+              <td class="mono">(0, 1) [R2]</td>
+              <td>Langkah 4: butuh R2=1 &lt;= Work (1,2) -&gt; selesai, lepas R1 -&gt; <span class="mono">Work = (2, 2)</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>P4</strong></td>
+              <td class="mono">(0, 1) [R2]</td>
+              <td class="mono">(0, 0) [Tidak ada]</td>
+              <td>Langkah 2: tak minta apa pun -&gt; selesai, lepas R2 -&gt; <span class="mono">Work = (1, 1)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-safe">
+        <p class="callout-title">Kesimpulan Graf B: TIDAK DEADLOCK + Catatan Wajib Wait-for Graph</p>
+        <p style="margin-bottom:0;">
+          Semua proses berhasil diselesaikan dengan urutan <span class="mono"><strong>P2 -&gt; P4 -&gt; P1 -&gt; P3</strong></span>, sehingga Graf B <strong>TIDAK DEADLOCK</strong>.
+          <br><strong>Kalimat penting untuk ditulis di jawaban 2(b):</strong> Meskipun pada Wait-for Graph terlihat siklus <span class="mono">P1 &lt;-&gt; P3</span>, Wait-for Graph secara teori hanya sah sebagai pembuktian mutlak untuk sistem <em>single-instance</em>. Pada graf <em>multi-instance</em> seperti Graf B, P2 dan P4 berada di luar siklus dan tidak menunggu siapa pun, sehingga keduanya selesai dan melepaskan instance yang cukup untuk membebaskan P1 dan P3.
+        </p>
+      </div>
+    </section>
+
+    <!-- SOAL 3: MEMORY PARTITIONING -->
+    <section class="card-section" id="soal-3">
+      <h2>Soal 3: Alokasi Partisi Memori Berurutan <span class="badge badge-accent">CO-4 | 7.5%</span></h2>
+
+      <div class="prompt-grid">
+        <div class="prompt-box">
+          <strong class="lang-label">Teks Soal Asli (English)</strong>
+          Given the following contiguous memory partitions: <span class="mono">100K, 500K, 200K, 300K, and 600K</span>.<br>
+          How does the Operating System allocate these partitions to place the processes <span class="mono">212K, 417K, 112K, and 426K</span> sequentially using:<br>
+          <strong>a.</strong> First-Fit<br>
+          <strong>b.</strong> Best-Fit<br>
+          <strong>c.</strong> Worst-Fit<br>
+          Which algorithm is the best when viewed from the resulting memory fragmentation? Explain your answer!
+        </div>
+        <div class="prompt-box">
+          <strong class="lang-label">Terjemahan Mudah</strong>
+          Diketahui 5 blok partisi memori berurutan: <span class="mono">100K, 500K, 200K, 300K, 600K</span> (total 1700K).<br>
+          Bagaimana OS mengalokasikan partisi tersebut untuk proses berukuran <span class="mono">212K, 417K, 112K, dan 426K</span> secara berurutan memakai algoritma First-Fit, Best-Fit, dan Worst-Fit?<br>
+          Algoritma mana yang terbaik dilihat dari fragmentasi memori yang terjadi? Jelaskan!
+        </div>
+      </div>
+
+      <div class="callout callout-analogy">
+        <p class="callout-title">Analogi 30 Detik: Parkir di 5 Lahan Berjejer</p>
+        <p style="margin-bottom:0;">
+          <strong>First-Fit</strong> memilih lahan pertama dari kiri yang muat.
+          <strong>Best-Fit</strong> mengecek semua lahan lalu memilih yang paling pas (sisa terkecil) agar lahan raksasa tidak terpakai oleh mobil kecil.
+          <strong>Worst-Fit</strong> sengaja memilih lahan paling lega terlebih dahulu.
+        </p>
+      </div>
+
+      <div class="interactive-box" id="memSimBox">
+        <div class="interactive-header">
+          <p class="interactive-title">Simulator Visual Partisi Memori (Dynamic Partitioning)</p>
+          <div class="controls-row no-print">
+            <button type="button" class="step-pill active" data-mem-algo="first">a. First-Fit</button>
+            <button type="button" class="step-pill" data-mem-algo="best">b. Best-Fit</button>
+            <button type="button" class="step-pill" data-mem-algo="worst">c. Worst-Fit</button>
+          </div>
+        </div>
+        <div class="step-pills no-print" id="memStepPills"></div>
+        <p id="memExplain" style="font-weight:600; margin-bottom:10px;"></p>
+        <div class="mem-list" id="memBars"></div>
+      </div>
+
+      <h3>Tabel Langkah Lengkap Ketiga Algoritma</h3>
+      <div class="two-col">
+        <div class="subcard">
+          <h4>(a) First-Fit (Pilih Pertama yang Cukup)</h4>
+          <div class="table-wrap" style="margin-bottom:8px;">
+            <table>
+              <thead>
+                <tr><th>Proses</th><th>Masuk Partisi</th><th>Sisa Partisi Setelahnya</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">212K</td><td>Partisi 2 (500K)</td><td class="mono">500 - 212 = <strong>288K</strong></td></tr>
+                <tr><td class="mono">417K</td><td>Partisi 5 (600K)</td><td class="mono">600 - 417 = <strong>183K</strong></td></tr>
+                <tr><td class="mono">112K</td><td>Partisi 2 (sisa 288K)</td><td class="mono">288 - 112 = <strong>176K</strong></td></tr>
+                <tr class="row-danger"><td class="mono">426K</td><td><strong>TIDAK MUAT (Tunggu)</strong></td><td class="mono">Lubang maks cuma 300K</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.9rem; margin-bottom:0;">Lubang tersisa: <span class="mono">100K, 176K, 200K, 300K, 183K</span> (total <strong>959K</strong>), tetapi 426K gagal masuk akibat fragmentasi eksternal.</p>
+        </div>
+
+        <div class="subcard">
+          <h4>(c) Worst-Fit (Pilih Terbesar yang Tersedia)</h4>
+          <div class="table-wrap" style="margin-bottom:8px;">
+            <table>
+              <thead>
+                <tr><th>Proses</th><th>Masuk Partisi</th><th>Sisa Partisi Setelahnya</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">212K</td><td>Partisi 5 (600K)</td><td class="mono">600 - 212 = <strong>388K</strong></td></tr>
+                <tr><td class="mono">417K</td><td>Partisi 2 (500K)</td><td class="mono">500 - 417 = <strong>83K</strong></td></tr>
+                <tr><td class="mono">112K</td><td>Partisi 5 (sisa 388K)</td><td class="mono">388 - 112 = <strong>276K</strong></td></tr>
+                <tr class="row-danger"><td class="mono">426K</td><td><strong>TIDAK MUAT (Tunggu)</strong></td><td class="mono">Lubang maks cuma 300K</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.9rem; margin-bottom:0;">Lubang tersisa: <span class="mono">100K, 83K, 200K, 300K, 276K</span> (total <strong>959K</strong>). Partisi 600K langsung habis dipecah oleh 212K di awal!</p>
+        </div>
+      </div>
+
+      <div class="subcard" style="margin-top:14px;">
+        <h4>(b) Best-Fit (Pilih Terkecil yang Cukup)</h4>
+        <div class="table-wrap" style="margin-bottom:8px;">
+          <table>
+            <thead>
+              <tr><th>Proses</th><th>Kandidat Muat</th><th>Masuk Partisi (Terkecil yang Muat)</th><th>Sisa Partisi Setelahnya</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-safe"><td class="mono">212K</td><td class="mono">500K, 300K, 600K</td><td><strong>Partisi 4 (300K)</strong></td><td class="mono">300 - 212 = <strong>88K</strong></td></tr>
+              <tr class="row-safe"><td class="mono">417K</td><td class="mono">500K, 600K</td><td><strong>Partisi 2 (500K)</strong></td><td class="mono">500 - 417 = <strong>83K</strong></td></tr>
+              <tr class="row-safe"><td class="mono">112K</td><td class="mono">200K, 600K</td><td><strong>Partisi 3 (200K)</strong></td><td class="mono">200 - 112 = <strong>88K</strong></td></tr>
+              <tr class="row-safe"><td class="mono">426K</td><td class="mono">600K</td><td><strong>Partisi 5 (600K)</strong></td><td class="mono">600 - 426 = <strong>174K</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.92rem; margin-bottom:0;">Lubang tersisa: <span class="mono">100K, 83K, 88K, 88K, 174K</span> (total sisa tak terpakai hanya <strong>533K</strong>). <strong>Keempat proses berhasil masuk semua!</strong></p>
+      </div>
+
+      <div class="callout callout-safe" style="margin-top:16px;">
+        <p class="callout-title">Kesimpulan Soal 3: Algoritma Terbaik adalah BEST-FIT</p>
+        <p style="margin-bottom:8px;">
+          Dilihat dari fragmentasi dan keberhasilan alokasi, <strong>Best-Fit</strong> adalah algoritma terbaik pada kasus ini karena menjadi <strong>satu-satunya algoritma yang berhasil menampung seluruh 4 proses</strong> (<span class="mono">212K, 417K, 112K, 426K</span>).
+          Best-Fit menjaga partisi terbesar (<span class="mono">600K</span>) tetap utuh hingga dibutuhkan oleh proses besar (<span class="mono">426K</span>), sehingga total memori bebas tak terpakai lebih kecil (<span class="mono">533K</span>) dibanding First-Fit dan Worst-Fit (<span class="mono">959K</span> yang justru mengalami <em>fragmentasi eksternal</em> parah hingga proses 426K gagal masuk).
+        </p>
+        <p style="font-size:0.9rem; margin-bottom:0; color:var(--muted);">
+          <strong>Catatan Tambahan:</strong> Bagaimana jika memakai interpretasi <em>Fixed Partitioning</em> (1 partisi hanya boleh diisi maksimal 1 proses tanpa boleh dipecah lagi)?
+          Pada First-Fit, <span class="mono">112K</span> akan masuk ke <span class="mono">200K</span> (sisa internal 88K); pada Worst-Fit, <span class="mono">112K</span> akan masuk ke <span class="mono">300K</span> (sisa internal 188K).
+          Namun pada kedua kasus itu, proses terakhir <span class="mono">426K</span> <strong>tetap gagal masuk</strong>, dan <strong>Best-Fit tetap menjadi pemenang mutlak</strong> dengan hasil alokasi yang persis sama.
+        </p>
+      </div>
+    </section>
+
+    <!-- SOAL 4: PAGE FAULT & PAGE REPLACEMENT -->
+    <section class="card-section" id="soal-4">
+      <h2>Soal 4: Page Fault &amp; Page Replacement <span class="badge badge-accent">CO-5 | 10%</span></h2>
+
+      <h3>Soal 4(a): Kriteria dan Mekanisme Penanganan Page Fault (5%)</h3>
+      <div class="prompt-grid">
+        <div class="prompt-box">
+          <strong class="lang-label">Teks Soal Asli (English)</strong>
+          In memory management, the Operating System often encounters page fault conditions. Explain the criteria and mechanisms used by the Operating System to handle page faults! (5%)
+        </div>
+        <div class="prompt-box">
+          <strong class="lang-label">Terjemahan Mudah</strong>
+          Dalam manajemen memori, Sistem Operasi sering menjumpai kondisi <em>page fault</em>. Jelaskan kriteria dan mekanisme yang digunakan Sistem Operasi untuk menangani <em>page fault</em>! (5%)
+        </div>
+      </div>
+
+      <div class="callout callout-analogy">
+        <p class="callout-title">Analogi 30 Detik: Meja Belajar (RAM) vs Rak Buku (Disk)</p>
+        <p style="margin-bottom:0;">
+          Saat kamu ingin membaca halaman tertentu (<strong>akses page</strong>), kamu cek dulu daftar isi meja belajarmu (<strong>Page Table</strong>).
+          Jika tertulis "belum ada di meja" (<strong>invalid bit</strong>), kamu berhenti sebentar (<strong>trap ke OS</strong>), cek apakah buku itu memang punyamu (<strong>cek PCB</strong>), cari tempat kosong di meja atau geser buku lama ke rak (<strong>free frame / page replacement</strong>), ambil bukunya dari rak ke meja (<strong>baca disk</strong>), catat di daftar isi bahwa sekarang sudah ada di meja (<strong>update bit valid</strong>), lalu lanjut membaca kalimat yang tadi terhenti (<strong>restart instruksi</strong>).
+        </p>
+      </div>
+
+      <h4>A. 4 Kriteria yang Diperiksa OS Saat Terjadi Page Fault</h4>
+      <div class="two-col">
+        <div class="subcard">
+          <h4>1. Status Valid-Invalid Bit di Page Table</h4>
+          <p style="margin-bottom:0;">Perangkat keras MMU mengecek bit status pada entri Page Table. Jika bit bernilai <code>invalid (i)</code>, artinya page belum berada di frame RAM fisik sehingga memicu <em>trap</em> ke OS.</p>
+        </div>
+        <div class="subcard">
+          <h4>2. Legalitas Alamat di Tabel Internal PCB</h4>
+          <p style="margin-bottom:0;">OS memeriksa tabel internal pada <em>Process Control Block (PCB)</em> untuk membedakan apakah alamat tersebut <strong>ilegal</strong> (di luar ruang alamat proses -> hentikan proses) atau <strong>sah</strong> tetapi sedang berada di disk (lanjut proses <em>page-in</em>).</p>
+        </div>
+        <div class="subcard">
+          <h4>3. Ketersediaan Frame Kosong (Free-Frame List)</h4>
+          <p style="margin-bottom:0;">Apakah masih ada frame kosong di RAM? Jika ada, page langsung dimuat ke sana. Jika penuh, OS memakai kriteria algoritma <em>Page Replacement</em> (misal LRU, Optimal, FIFO) untuk memilih satu <em>victim page</em> (korban).</p>
+        </div>
+        <div class="subcard">
+          <h4>4. Status Dirty / Modify Bit pada Page Korban</h4>
+          <p style="margin-bottom:0;">Jika page korban pernah diubah sejak dimuat (<code>dirty = 1</code>), isinya wajib ditulis kembali ke disk (<em>swap out</em>) sebelum ditimpa. Jika bersih (<code>dirty = 0</code>), langsung ditimpa tanpa menulis ke disk sehingga menghemat separuh waktu akses disk.</p>
+        </div>
+      </div>
+
+      <h4>B. Mekanisme Penanganan Page Fault (6 Langkah Standar Silberschatz &sect;10.2)</h4>
+      <div class="flow-grid">
+        <div class="flow-step">
+          <p style="margin-bottom:6px;"><span class="flow-num">1</span><strong>Trap ke OS</strong></p>
+          <p style="font-size:0.9rem; margin-bottom:0;">Program mengakses alamat memori, MMU mendeteksi bit <code>invalid</code> di Page Table lalu membangkitkan interupsi (<em>trap</em>) ke Sistem Operasi.</p>
+        </div>
+        <div class="flow-step">
+          <p style="margin-bottom:6px;"><span class="flow-num">2</span><strong>Cek Legalitas di PCB</strong></p>
+          <p style="font-size:0.9rem; margin-bottom:0;">OS memeriksa tabel internal pada PCB. Jika akses ilegal, proses dihentikan (<em>segmentation fault</em>). Jika sah, OS mencari lokasi page di disk (<em>backing store</em>).</p>
+        </div>
+        <div class="flow-step">
+          <p style="margin-bottom:6px;"><span class="flow-num">3</span><strong>Cari Frame / Pilih Korban</strong></p>
+          <p style="font-size:0.9rem; margin-bottom:0;">OS mengambil satu frame kosong dari <em>free-frame list</em>. Jika penuh, OS menjalankan Page Replacement dan melakukan <em>swap out</em> jika <code>dirty bit = 1</code>.</p>
+        </div>
+        <div class="flow-step">
+          <p style="margin-bottom:6px;"><span class="flow-num">4</span><strong>Baca Page dari Disk</strong></p>
+          <p style="font-size:0.9rem; margin-bottom:0;">OS menjadwalkan operasi I/O disk untuk menyalin page yang diminta dari penyimpanan sekunder ke frame RAM yang telah disiapkan.</p>
+        </div>
+        <div class="flow-step">
+          <p style="margin-bottom:6px;"><span class="flow-num">5</span><strong>Update Tabel &amp; Bit Valid</strong></p>
+          <p style="font-size:0.9rem; margin-bottom:0;">Setelah pembacaan selesai, OS mencatat nomor frame baru ke tabel PCB dan Page Table, lalu mengubah bit status menjadi <code>valid (v)</code>.</p>
+        </div>
+        <div class="flow-step">
+          <p style="margin-bottom:6px;"><span class="flow-num">6</span><strong>Restart Instruksi</strong></p>
+          <p style="font-size:0.9rem; margin-bottom:0;">OS mengembalikan kendali ke proses dan mengulang (<em>restart</em>) instruksi yang tadi terinterupsi. Kini page sudah ada di RAM dan akses berhasil (<strong>HIT</strong>).</p>
+        </div>
+      </div>
+
+      <h3>Soal 4(b): Page Replacement Menggunakan 4 Frame (5%)</h3>
+      <div class="prompt-grid">
+        <div class="prompt-box">
+          <strong class="lang-label">Teks Soal Asli (English)</strong>
+          The following is a page reference string in page replacement:<br>
+          <span class="mono"><strong>1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6</strong></span><br>
+          Using 4 frames, calculate the number of page faults that occur if page replacement uses:<br>
+          <strong>1)</strong> LRU Replacement (2.5%) &nbsp;|&nbsp; <strong>2)</strong> Optimal Replacement (2.5%)
+        </div>
+        <div class="prompt-box">
+          <strong class="lang-label">Aturan Penting Mengisi Tabel</strong>
+          <ul style="margin-bottom:0; padding-left:18px;">
+            <li>Total panjang string = <strong>20 akses</strong> (<span class="mono">t=1</span> sampai <span class="mono">t=20</span>).</li>
+            <li>Mengisi frame yang masih kosong di awal (4 akses pertama) <strong>tetap dihitung Page Fault (F)</strong>.</li>
+            <li>Sel berwarna kuning = page baru yang dimuat saat terjadi Fault.</li>
+            <li><strong>Klik kolom angka mana saja pada tabel di bawah</strong> untuk melihat alasan detailnya!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LRU INTERACTIVE TABLE -->
+      <h4>1) LRU (Least Recently Used) Replacement = 10 Page Fault (10 Hit | Fault Rate 50.0%)</h4>
+      <p><strong>Prinsip LRU:</strong> Saat 4 frame penuh dan terjadi Fault, <strong>lihat ke BELAKANG</strong>, lalu buang page yang waktu pemakaian terakhirnya paling jauh (paling lama menganggur). Saat terjadi <strong>HIT</strong>, waktu pakai page tersebut diperbarui menjadi paling baru!</p>
+
+      <div class="interactive-box" id="lruBox">
+        <div class="interactive-header">
+          <p class="interactive-title">Penjelajah Langkah LRU (Klik Kolom t=1..20)</p>
+          <div class="controls-row no-print">
+            <button type="button" class="btn btn-sm" id="lruPrev">Sebelumnya</button>
+            <button type="button" class="btn btn-sm btn-primary" id="lruNext">Berikutnya</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:12px;">
+          <table class="pr-table" id="lruTable"></table>
+        </div>
+        <div class="callout callout-analogy" id="lruDetail" style="margin-bottom:0;"></div>
+      </div>
+
+      <p style="font-size:0.93rem;">
+        <strong>Ringkasan 6 Penggusuran (Replacement) pada LRU:</strong>
+        <span class="mono">t=7 (5)</span> buang <strong>3</strong> (terakhir t=3);
+        <span class="mono">t=8 (6)</span> buang <strong>4</strong> (terakhir t=4);
+        <span class="mono">t=12 (3)</span> buang <strong>5</strong> (terakhir t=7);
+        <span class="mono">t=13 (7)</span> buang <strong>6</strong> (terakhir t=8);
+        <span class="mono">t=14 (6)</span> buang <strong>1</strong> (terakhir t=10);
+        <span class="mono">t=17 (1)</span> buang <strong>7</strong> (terakhir t=13).
+        Ditambah 4 pengisian awal = <strong>10 Page Fault</strong> (Fault Rate = <span class="mono">10 / 20 = 50.0%</span>).
+      </p>
+
+      <!-- OPTIMAL INTERACTIVE TABLE -->
+      <h4>2) Optimal Replacement = 8 Page Fault (12 Hit | Fault Rate 40.0%)</h4>
+      <p><strong>Prinsip Optimal:</strong> Saat 4 frame penuh dan terjadi Fault, <strong>lihat ke DEPAN</strong> pada sisa reference string, lalu buang page yang baru akan dipakai lagi paling lama (atau tidak akan pernah dipakai lagi sama sekali).</p>
+
+      <div class="interactive-box" id="optBox">
+        <div class="interactive-header">
+          <p class="interactive-title">Penjelajah Langkah Optimal (Klik Kolom t=1..20)</p>
+          <div class="controls-row no-print">
+            <button type="button" class="btn btn-sm" id="optPrev">Sebelumnya</button>
+            <button type="button" class="btn btn-sm btn-primary" id="optNext">Berikutnya</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:12px;">
+          <table class="pr-table" id="optTable"></table>
+        </div>
+        <div class="callout callout-safe" id="optDetail" style="margin-bottom:0;"></div>
+      </div>
+
+      <p style="font-size:0.93rem;">
+        <strong>Ringkasan 4 Penggusuran pada Optimal:</strong>
+        <span class="mono">t=7 (5)</span> buang <strong>4</strong> (tak dipakai lagi);
+        <span class="mono">t=8 (6)</span> buang <strong>5</strong> (tak dipakai lagi);
+        <span class="mono">t=13 (7)</span> buang <strong>1</strong> (muncul paling akhir di t=17, sedangkan 6@t14, 3@t15, 2@t16);
+        <span class="mono">t=17 (1)</span> buang <strong>7</strong> (tak dipakai lagi).
+        Ditambah 4 pengisian awal = <strong>8 Page Fault</strong> (Fault Rate = <span class="mono">8 / 20 = 40.0%</span>).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Algoritma (4 Frame)</th>
+              <th class="t-center">Jumlah Page Fault</th>
+              <th class="t-center">Jumlah Hit</th>
+              <th class="t-center">Fault Rate</th>
+              <th>Catatan Perbandingan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Optimal</strong></td>
+              <td class="mono t-center"><strong>8</strong></td>
+              <td class="mono t-center">12</td>
+              <td class="mono t-center">40.0%</td>
+              <td>Paling sedikit fault (patokan ideal), butuh melihat masa depan.</td>
+            </tr>
+            <tr>
+              <td><strong>LRU (Least Recently Used)</strong></td>
+              <td class="mono t-center"><strong>10</strong></td>
+              <td class="mono t-center">10</td>
+              <td class="mono t-center">50.0%</td>
+              <td>Mendekati Optimal dengan memanfaatkan histori akses terakhir.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CEK PAHAM KILAT -->
+    <section class="card-section" id="cek-paham">
+      <h2>Cek Paham Kilat: 4 Pertanyaan Anti-Jebakan</h2>
+      <p>Klik tiap pertanyaan di bawah untuk menguji pemahamanmu sebelum ujian.</p>
+
+      <details class="quiz-item">
+        <summary>1. Pada Banker's Algorithm, jika Request &lt;= Available, apakah permintaan pasti disetujui?</summary>
+        <div class="quiz-answer">
+          <strong>Tidak!</strong> Syarat <span class="mono">Request &lt;= Available</span> hanya mengecek apakah stok fisik saat ini cukup.
+          Setelah pura-pura diberikan, OS tetap harus menjalankan <em>Safety Algorithm</em>. Pada soal 1(c) dan 1(d), stok cukup, tetapi setelah diberikan sistem menjadi <strong>UNSAFE</strong> sehingga permintaan ditolak.
+        </div>
+      </details>
+
+      <details class="quiz-item">
+        <summary>2. Mengapa Graf B punya siklus P1 -&gt; R1 -&gt; P3 -&gt; R2 -&gt; P1 tetapi jawabannya TIDAK DEADLOCK?</summary>
+        <div class="quiz-answer">
+          Karena <span class="mono">R1</span> dan <span class="mono">R2</span> masing-masing punya <strong>2 instance</strong> (multi-instance).
+          Proses <span class="mono">P2</span> (memegang R1) dan <span class="mono">P4</span> (memegang R2) berada di luar siklus dan tidak meminta apa-apa. Keduanya bisa selesai terlebih dahulu dan melepas 1 unit R1 serta 1 unit R2, yang cukup untuk membebaskan P1 dan P3.
+        </div>
+      </details>
+
+      <details class="quiz-item">
+        <summary>3. Mengapa pada Soal 3 (Partisi Memori), First-Fit dan Worst-Fit gagal menampung 426K meski total sisa memorinya 959K?</summary>
+        <div class="quiz-answer">
+          Karena mengalami <strong>fragmentasi eksternal</strong>: total sisa memori memang 959K, tetapi terpecah menjadi lubang-lubang kecil terpisah (maksimal hanya 300K) yang tidak berdekatan sehingga proses 426K yang butuh memori berurutan gagal masuk.
+        </div>
+      </details>
+
+      <details class="quiz-item">
+        <summary>4. Apa bedanya cara kerja LRU dan Optimal saat 4 frame sudah penuh?</summary>
+        <div class="quiz-answer">
+          <strong>LRU</strong> melihat ke <strong>belakang</strong> (membuang page yang paling lama tidak dipakai) dan saat Hit wajib memperbarui waktu pakai page tersebut.
+          <strong>Optimal</strong> melihat ke <strong>depan</strong> (membuang page yang paling lama baru akan dipakai lagi atau tidak dipakai lagi).
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0;">
+        Pembahasan Soal UAS Sistem Operasi 2025 (CSA) - Ilmu Komputer UGM | Seluruh perhitungan diverifikasi dengan skrip Python &amp; merujuk Silberschatz Ch. 8-10.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Theme Toggle
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('os2025_theme'); } catch (e) {}
+      if (savedTheme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = 'Mode Terang';
+        themeBtn.setAttribute('aria-pressed', 'true');
+      }
+      themeBtn.addEventListener('click', function () {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Mode Gelap';
+          themeBtn.setAttribute('aria-pressed', 'false');
+          try { localStorage.setItem('os2025_theme', 'light'); } catch (e) {}
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Mode Terang';
+          themeBtn.setAttribute('aria-pressed', 'true');
+          try { localStorage.setItem('os2025_theme', 'dark'); } catch (e) {}
+        }
+      });
+
+      document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+      });
+
+      // 2. Banker Interactive Stepper (Soal 1b)
+      var bankerProcs = [
+        { id: 'P1', need: [0, 0, 2, 0], alloc: [0, 0, 1, 2] },
+        { id: 'P2', need: [0, 7, 5, 0], alloc: [2, 0, 0, 0] },
+        { id: 'P3', need: [6, 6, 2, 2], alloc: [0, 0, 3, 4] },
+        { id: 'P4', need: [2, 0, 0, 2], alloc: [2, 3, 5, 4] },
+        { id: 'P5', need: [0, 3, 2, 0], alloc: [0, 3, 3, 2] }
+      ];
+      var bankerSteps = [
+        {
+          label: 'Awal (T0)',
+          work: [2, 1, 0, 3],
+          done: [],
+          picked: null,
+          text: 'Kondisi awal: Work = Available = (2, 1, 0, 3). Scan dari P1: P1 gagal (R3 butuh 2 > 0), P2 gagal (R2 butuh 7 > 1), P3 gagal (R1 butuh 6 > 2). P4 memenuhi syarat (2,0,0,2) <= (2,1,0,3)!'
+        },
+        {
+          label: '1: P4',
+          work: [4, 4, 5, 7],
+          done: ['P4'],
+          picked: 'P4',
+          text: 'P4 selesai dan melepas Allocation (2,3,5,4). Work baru = (2,1,0,3) + (2,3,5,4) = (4, 4, 5, 7). Berikutnya P1 memenuhi syarat!'
+        },
+        {
+          label: '2: P1',
+          work: [4, 4, 6, 9],
+          done: ['P4', 'P1'],
+          picked: 'P1',
+          text: 'P1 selesai dan melepas Allocation (0,0,1,2). Work baru = (4,4,5,7) + (0,0,1,2) = (4, 4, 6, 9). Berikutnya P5 memenuhi syarat!'
+        },
+        {
+          label: '3: P5',
+          work: [4, 7, 9, 11],
+          done: ['P4', 'P1', 'P5'],
+          picked: 'P5',
+          text: 'P5 selesai dan melepas Allocation (0,3,3,2). Work baru = (4,4,6,9) + (0,3,3,2) = (4, 7, 9, 11). Kini R2 cukup untuk P2 (butuh 7 <= 7)!'
+        },
+        {
+          label: '4: P2',
+          work: [6, 7, 9, 11],
+          done: ['P4', 'P1', 'P5', 'P2'],
+          picked: 'P2',
+          text: 'P2 selesai dan melepas Allocation (2,0,0,0). Work baru = (4,7,9,11) + (2,0,0,0) = (6, 7, 9, 11). Kini R1 cukup untuk P3 (butuh 6 <= 6)!'
+        },
+        {
+          label: '5: P3',
+          work: [6, 7, 12, 15],
+          done: ['P4', 'P1', 'P5', 'P2', 'P3'],
+          picked: 'P3',
+          text: 'P3 selesai dan melepas Allocation (0,0,3,4). Work akhir = (6, 7, 12, 15). Semua 5 proses selesai -> SAFE STATE!'
+        }
+      ];
+      var bIdx = 0;
+      var bPillsEl = document.getElementById('bankerPills');
+      var bWorkEl = document.getElementById('bankerWorkDisplay');
+      var bSeqEl = document.getElementById('bankerSeqDisplay');
+      var bExpEl = document.getElementById('bankerExplain');
+      var bBodyEl = document.getElementById('bankerLiveBody');
+      var bPrevBtn = document.getElementById('bankerPrev');
+      var bNextBtn = document.getElementById('bankerNext');
+      var bResetBtn = document.getElementById('bankerReset');
+
+      function fmtVec(v) { return '(' + v.join(', ') + ')'; }
+
+      function renderBanker() {
+        var st = bankerSteps[bIdx];
+        bWorkEl.textContent = fmtVec(st.work);
+        bSeqEl.textContent = st.done.length ? '<' + st.done.join(', ') + '>' : 'Belum ada';
+        bExpEl.textContent = st.text;
+        bPrevBtn.disabled = bIdx === 0;
+        bNextBtn.disabled = bIdx === bankerSteps.length - 1;
+
+        bPillsEl.innerHTML = '';
+        bankerSteps.forEach(function (s, i) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-pill' + (i === bIdx ? ' active' : '');
+          btn.textContent = s.label;
+          btn.addEventListener('click', function () { bIdx = i; renderBanker(); });
+          bPillsEl.appendChild(btn);
+        });
+
+        bBodyEl.innerHTML = '';
+        bankerProcs.forEach(function (p) {
+          var tr = document.createElement('tr');
+          var isDone = st.done.indexOf(p.id) !== -1;
+          var fits = p.need.every(function (val, j) { return val <= st.work[j]; });
+          if (p.id === st.picked) tr.className = 'row-safe';
+          else if (isDone) tr.style.opacity = '0.62';
+
+          var checkTxt = isDone ? 'Sudah selesai' : (fits ? 'Need <= Work (Bisa jalan)' : 'Belum cukup');
+          if (!isDone && !fits) {
+            var bad = [];
+            for (var j = 0; j < 4; j++) {
+              if (p.need[j] > st.work[j]) bad.push('R' + (j + 1) + ': ' + p.need[j] + '>' + st.work[j]);
+            }
+            checkTxt = 'Gagal (' + bad.join(', ') + ')';
+          }
+
+          var badge = isDone
+            ? '<span class="badge badge-safe">SELESAI</span>'
+            : (fits ? '<span class="badge badge-accent">SIAP JALAN</span>' : '<span class="badge badge-warn">MENUNGGU</span>');
+
+          tr.innerHTML =
+            '<td class="mono"><strong>' + p.id + '</strong></td>' +
+            '<td class="mono">' + fmtVec(p.need) + '</td>' +
+            '<td class="mono">' + fmtVec(p.alloc) + '</td>' +
+            '<td class="mono">' + checkTxt + '</td>' +
+            '<td>' + badge + '</td>';
+          bBodyEl.appendChild(tr);
+        });
+      }
+      bPrevBtn.addEventListener('click', function () { if (bIdx > 0) { bIdx--; renderBanker(); } });
+      bNextBtn.addEventListener('click', function () { if (bIdx < bankerSteps.length - 1) { bIdx++; renderBanker(); } });
+      bResetBtn.addEventListener('click', function () { bIdx = 0; renderBanker(); });
+      renderBanker();
+
+      // 3. Graf A Cycle Highlight Toggle
+      var cycleBtnA = document.getElementById('toggleCycleA');
+      var cycleEdgesA = ['ga-e1', 'ga-e2', 'ga-e3', 'ga-e4', 'ga-e5', 'ga-e6', 'ga-e7'];
+      var cycleActiveA = false;
+      cycleBtnA.addEventListener('click', function () {
+        cycleActiveA = !cycleActiveA;
+        cycleBtnA.textContent = cycleActiveA ? 'Tampilkan Normal' : 'Sorot Siklus Deadlock';
+        cycleEdgesA.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (cycleActiveA) el.classList.add('svg-edge-cycle');
+          else el.classList.remove('svg-edge-cycle');
+        });
+      });
+
+      // 4. Graf B Detection Stepper
+      var gbSteps = [
+        {
+          label: 'Awal',
+          work: '(0, 0)',
+          done: [],
+          active: null,
+          fadedEdges: [],
+          freedDots: [],
+          text: 'Awal: semua 2 unit R1 dan 2 unit R2 sedang terpakai -> Work = (0, 0). Namun P2 dan P4 tidak meminta apa pun (Request = (0,0)).'
+        },
+        {
+          label: '1: P2 selesai',
+          work: '(1, 0)',
+          done: ['P2'],
+          active: 'P2',
+          fadedEdges: ['gb-e-r1p2'],
+          freedDots: ['gb-r1-d1'],
+          text: 'Langkah 1: P2 (Request = 0) selesai dan melepas 1 unit R1. Kini Work = (1, 0).'
+        },
+        {
+          label: '2: P4 selesai',
+          work: '(1, 1)',
+          done: ['P2', 'P4'],
+          active: 'P4',
+          fadedEdges: ['gb-e-r1p2', 'gb-e-r2p4'],
+          freedDots: ['gb-r1-d1', 'gb-r2-d2'],
+          text: 'Langkah 2: P4 (Request = 0) selesai dan melepas 1 unit R2. Kini Work = (1, 1).'
+        },
+        {
+          label: '3: P1 selesai',
+          work: '(1, 2)',
+          done: ['P2', 'P4', 'P1'],
+          active: 'P1',
+          fadedEdges: ['gb-e-r1p2', 'gb-e-r2p4', 'gb-e-p1r1', 'gb-e-r2p1'],
+          freedDots: ['gb-r1-d1', 'gb-r2-d1', 'gb-r2-d2'],
+          text: 'Langkah 3: P1 minta 1 unit R1 (tersedia 1 <= 1!). P1 selesai dan melepas 1 unit R2. Kini Work = (1, 2).'
+        },
+        {
+          label: '4: P3 selesai',
+          work: '(2, 2)',
+          done: ['P2', 'P4', 'P1', 'P3'],
+          active: 'P3',
+          fadedEdges: ['gb-e-r1p2', 'gb-e-r2p4', 'gb-e-p1r1', 'gb-e-r2p1', 'gb-e-p3r2', 'gb-e-r1p3'],
+          freedDots: ['gb-r1-d1', 'gb-r1-d2', 'gb-r2-d1', 'gb-r2-d2'],
+          text: 'Langkah 4: P3 minta 1 unit R2 (tersedia 2 >= 1!). P3 selesai dan melepas 1 unit R1. Semua proses selesai -> TIDAK DEADLOCK!'
+        }
+      ];
+      var gbIdx = 0;
+      var gbPillsEl = document.getElementById('gbPills');
+      var gbWorkEl = document.getElementById('gbWorkDisplay');
+      var gbSeqEl = document.getElementById('gbSeqDisplay');
+      var gbExpEl = document.getElementById('gbExplain');
+      var gbPrevBtn = document.getElementById('gbPrev');
+      var gbNextBtn = document.getElementById('gbNext');
+      var gbResetBtn = document.getElementById('gbReset');
+
+      var allGbEdges = ['gb-e-p1r1', 'gb-e-p3r2', 'gb-e-r1p2', 'gb-e-r1p3', 'gb-e-r2p1', 'gb-e-r2p4'];
+      var allGbDots = ['gb-r1-d1', 'gb-r1-d2', 'gb-r2-d1', 'gb-r2-d2'];
+
+      function renderGb() {
+        var st = gbSteps[gbIdx];
+        gbWorkEl.textContent = st.work;
+        gbSeqEl.textContent = st.done.length ? st.done.join(' -> ') : 'Belum ada';
+        gbExpEl.textContent = st.text;
+        gbPrevBtn.disabled = gbIdx === 0;
+        gbNextBtn.disabled = gbIdx === gbSteps.length - 1;
+
+        gbPillsEl.innerHTML = '';
+        gbSteps.forEach(function (s, i) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-pill' + (i === gbIdx ? ' active' : '');
+          btn.textContent = s.label;
+          btn.addEventListener('click', function () { gbIdx = i; renderGb(); });
+          gbPillsEl.appendChild(btn);
+        });
+
+        ['P1', 'P2', 'P3', 'P4'].forEach(function (pid) {
+          var node = document.getElementById('gb-node-' + pid);
+          node.classList.remove('done', 'active');
+          if (st.active === pid) node.classList.add('active');
+          else if (st.done.indexOf(pid) !== -1) node.classList.add('done');
+        });
+
+        allGbEdges.forEach(function (eid) {
+          var edge = document.getElementById(eid);
+          if (st.fadedEdges.indexOf(eid) !== -1) edge.classList.add('svg-edge-faded');
+          else edge.classList.remove('svg-edge-faded');
+        });
+
+        allGbDots.forEach(function (did) {
+          var dot = document.getElementById(did);
+          if (st.freedDots.indexOf(did) !== -1) dot.classList.add('freed');
+          else dot.classList.remove('freed');
+        });
+      }
+      gbPrevBtn.addEventListener('click', function () { if (gbIdx > 0) { gbIdx--; renderGb(); } });
+      gbNextBtn.addEventListener('click', function () { if (gbIdx < gbSteps.length - 1) { gbIdx++; renderGb(); } });
+      gbResetBtn.addEventListener('click', function () { gbIdx = 0; renderGb(); });
+      renderGb();
+
+      // 5. Memory Partition Simulator (Soal 3)
+      var partSizes = [100, 500, 200, 300, 600];
+      var memScenarios = {
+        first: [
+          { label: 'Awal', allocs: [[], [], [], [], []], msg: 'Kondisi awal 5 partisi kosong: 100K, 500K, 200K, 300K, 600K.' },
+          { label: '1: 212K', allocs: [[], [212], [], [], []], msg: 'First-Fit: 100K tak cukup; pilih partisi pertama yang cukup yaitu 500K (sisa 288K).' },
+          { label: '2: 417K', allocs: [[], [212], [], [], [417]], msg: 'First-Fit: 100K, 288K, 200K, 300K tak cukup; masuk ke 600K (sisa 183K).' },
+          { label: '3: 112K', allocs: [[], [212, 112], [], [], [417]], msg: 'First-Fit: 100K tak cukup; masuk ke sisa partisi ke-2 yaitu 288K (sisa 176K).' },
+          { label: '4: 426K (Gagal)', allocs: [[], [212, 112], [], [], [417]], fail: true, msg: 'GAGAL! Lubang tersisa (100K, 176K, 200K, 300K, 183K) tidak ada yang >= 426K meski total sisa 959K.' }
+        ],
+        best: [
+          { label: 'Awal', allocs: [[], [], [], [], []], msg: 'Kondisi awal 5 partisi kosong: 100K, 500K, 200K, 300K, 600K.' },
+          { label: '1: 212K', allocs: [[], [], [], [212], []], msg: 'Best-Fit: kandidat muat 500K, 300K, 600K -> pilih terkecil yang pas yaitu 300K (sisa 88K).' },
+          { label: '2: 417K', allocs: [[], [417], [], [212], []], msg: 'Best-Fit: kandidat muat 500K, 600K -> pilih terkecil yaitu 500K (sisa 83K).' },
+          { label: '3: 112K', allocs: [[], [417], [112], [212], []], msg: 'Best-Fit: kandidat muat 200K, 600K -> pilih terkecil yaitu 200K (sisa 88K).' },
+          { label: '4: 426K (Sukses!)', allocs: [[], [417], [112], [212], [426]], msg: 'SUKSES! Partisi 600K masih utuh sehingga 426K masuk dengan mulus (sisa 174K). Semua proses tertampung!' }
+        ],
+        worst: [
+          { label: 'Awal', allocs: [[], [], [], [], []], msg: 'Kondisi awal 5 partisi kosong: 100K, 500K, 200K, 300K, 600K.' },
+          { label: '1: 212K', allocs: [[], [], [], [], [212]], msg: 'Worst-Fit: langsung pilih partisi terbesar yaitu 600K (sisa 388K).' },
+          { label: '2: 417K', allocs: [[], [417], [], [], [212]], msg: 'Worst-Fit: lubang terbesar sekarang adalah 500K -> 417K masuk ke 500K (sisa 83K).' },
+          { label: '3: 112K', allocs: [[], [417], [], [], [212, 112]], msg: 'Worst-Fit: lubang terbesar sekarang adalah sisa 600K (388K) -> 112K masuk ke situ (sisa 276K).' },
+          { label: '4: 426K (Gagal)', allocs: [[], [417], [], [], [212, 112]], fail: true, msg: 'GAGAL! Lubang tersisa (100K, 83K, 200K, 300K, 276K) tak cukup untuk 426K karena 600K sudah dipecah di awal.' }
+        ]
+      };
+
+      var curMemAlgo = 'first';
+      var curMemStep = 4;
+      var memPillsEl = document.getElementById('memStepPills');
+      var memExplainEl = document.getElementById('memExplain');
+      var memBarsEl = document.getElementById('memBars');
+
+      document.querySelectorAll('[data-mem-algo]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          curMemAlgo = btn.getAttribute('data-mem-algo');
+          document.querySelectorAll('[data-mem-algo]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderMem();
+        });
+      });
+
+      function renderMem() {
+        var steps = memScenarios[curMemAlgo];
+        var st = steps[curMemStep];
+        memExplainEl.textContent = st.msg;
+        memExplainEl.style.color = st.fail ? 'var(--danger)' : 'var(--text)';
+
+        memPillsEl.innerHTML = '';
+        steps.forEach(function (s, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'step-pill' + (i === curMemStep ? ' active' : '');
+          b.textContent = s.label;
+          b.addEventListener('click', function () { curMemStep = i; renderMem(); });
+          memPillsEl.appendChild(b);
+        });
+
+        memBarsEl.innerHTML = '';
+        partSizes.forEach(function (cap, idx) {
+          var usedList = st.allocs[idx];
+          var usedSum = usedList.reduce(function (a, b) { return a + b; }, 0);
+          var free = cap - usedSum;
+
+          var row = document.createElement('div');
+          row.className = 'mem-row';
+
+          var lbl = document.createElement('div');
+          lbl.className = 'mem-label';
+          lbl.textContent = 'P' + (idx + 1) + ' (' + cap + 'K)';
+
+          var track = document.createElement('div');
+          track.className = 'mem-bar-track';
+
+          usedList.forEach(function (sz, uIdx) {
+            var seg = document.createElement('div');
+            seg.className = 'mem-seg-used' + (uIdx > 0 ? ' alt' : '');
+            seg.style.width = ((sz / cap) * 100) + '%';
+            seg.textContent = sz + 'K';
+            track.appendChild(seg);
+          });
+
+          if (free > 0) {
+            var fSeg = document.createElement('div');
+            fSeg.className = 'mem-seg-free';
+            fSeg.style.width = ((free / cap) * 100) + '%';
+            fSeg.textContent = free + 'K bebas';
+            track.appendChild(fSeg);
+          }
+
+          var status = document.createElement('div');
+          status.className = 'mem-status';
+          status.textContent = 'Sisa: ' + free + 'K';
+
+          row.appendChild(lbl);
+          row.appendChild(track);
+          row.appendChild(status);
+          memBarsEl.appendChild(row);
+        });
+      }
+      renderMem();
+
+      // 6. Page Replacement Interactive Explorer (LRU & Optimal)
+      var refs = [1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6];
+
+      function buildLRUData() {
+        var frames = [];
+        var lastUsed = {};
+        var history = [];
+        refs.forEach(function (r, t) {
+          var status = 'H';
+          var newSlot = -1;
+          var note = '';
+          if (frames.indexOf(r) !== -1) {
+            lastUsed[r] = t;
+            note = 'HIT: Page ' + r + ' sudah ada di RAM. Waktu aksesnya diperbarui ke t=' + (t + 1) + '.';
+          } else {
+            status = 'F';
+            if (frames.length < 4) {
+              frames.push(r);
+              newSlot = frames.length - 1;
+              note = 'FAULT (Frame Kosong): Memuat page ' + r + ' ke Frame ' + (newSlot + 1) + '.';
+            } else {
+              var recList = frames.map(function (pg) {
+                return 'page ' + pg + ' (terakhir t=' + (lastUsed[pg] + 1) + ')';
+              }).join(', ');
+              var victim = frames[0];
+              frames.forEach(function (pg) {
+                if (lastUsed[pg] < lastUsed[victim]) victim = pg;
+              });
+              var vIdx = frames.indexOf(victim);
+              frames[vIdx] = r;
+              newSlot = vIdx;
+              note = 'FAULT (Penuh): Cek ke belakang -> ' + recList + '. Yang paling lama tidak dipakai adalah page ' + victim + ', diganti dengan ' + r + '.';
+            }
+            lastUsed[r] = t;
+          }
+          history.push({ ref: r, frames: frames.slice(), status: status, newSlot: newSlot, note: note });
+        });
+        return history;
+      }
+
+      function buildOptData() {
+        var frames = [];
+        var history = [];
+        refs.forEach(function (r, t) {
+          var status = 'H';
+          var newSlot = -1;
+          var note = '';
+          if (frames.indexOf(r) !== -1) {
+            note = 'HIT: Page ' + r + ' sudah ada di RAM. Tidak ada penggusuran.';
+          } else {
+            status = 'F';
+            if (frames.length < 4) {
+              frames.push(r);
+              newSlot = frames.length - 1;
+              note = 'FAULT (Frame Kosong): Memuat page ' + r + ' ke Frame ' + (newSlot + 1) + '.';
+            } else {
+              var futList = [];
+              var victim = frames[0];
+              var maxNext = -1;
+              frames.forEach(function (pg) {
+                var nxt = refs.indexOf(pg, t + 1);
+                var dist = nxt === -1 ? 999 : nxt;
+                futList.push('page ' + pg + (nxt === -1 ? ' (tak dipakai lagi)' : ' (nanti di t=' + (nxt + 1) + ')'));
+                if (dist > maxNext) {
+                  maxNext = dist;
+                  victim = pg;
+                }
+              });
+              var vIdx = frames.indexOf(victim);
+              frames[vIdx] = r;
+              newSlot = vIdx;
+              note = 'FAULT (Penuh): Cek ke depan -> ' + futList.join(', ') + '. Yang paling lama baru dipakai lagi adalah page ' + victim + ', diganti dengan ' + r + '.';
+            }
+          }
+          history.push({ ref: r, frames: frames.slice(), status: status, newSlot: newSlot, note: note });
+        });
+        return history;
+      }
+
+      function setupPRViewer(tableId, detailId, prevId, nextId, data) {
+        var cur = 6; // start highlighting first replacement at t=7 (index 6)
+        var tableEl = document.getElementById(tableId);
+        var detailEl = document.getElementById(detailId);
+        var prevBtn = document.getElementById(prevId);
+        var nextBtn = document.getElementById(nextId);
+
+        function render() {
+          prevBtn.disabled = cur === 0;
+          nextBtn.disabled = cur === data.length - 1;
+
+          var html = '<thead><tr><th class="col-label">t / Ref</th>';
+          data.forEach(function (d, i) {
+            html += '<th class="' + (i === cur ? 'pr-col-active' : '') + '">' +
+              '<button type="button" class="pr-col-btn" data-step="' + i + '" aria-label="Pilih langkah ' + (i + 1) + ' page ' + d.ref + '">' +
+              '<span style="font-size:0.7rem; display:block; color:var(--muted);">t' + (i + 1) + '</span>' + d.ref +
+              '</button></th>';
+          });
+          html += '</tr></thead><tbody>';
+
+          for (var f = 0; f < 4; f++) {
+            html += '<tr><td class="col-label">Frame ' + (f + 1) + '</td>';
+            data.forEach(function (d, i) {
+              var val = d.frames[f] !== undefined ? d.frames[f] : '';
+              var cls = [];
+              if (d.newSlot === f) cls.push('cell-new');
+              if (i === cur) cls.push('pr-col-active');
+              html += '<td class="' + cls.join(' ') + '">' + val + '</td>';
+            });
+            html += '</tr>';
+          }
+
+          html += '<tr><td class="col-label">Hasil</td>';
+          data.forEach(function (d, i) {
+            var cls = d.status === 'F' ? 'cell-fault' : 'cell-hit';
+            if (i === cur) cls += ' pr-col-active';
+            html += '<td class="' + cls + '">' + d.status + '</td>';
+          });
+          html += '</tr></tbody>';
+          tableEl.innerHTML = html;
+
+          tableEl.querySelectorAll('.pr-col-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              cur = parseInt(btn.getAttribute('data-step'), 10);
+              render();
+            });
+          });
+
+          var stepData = data[cur];
+          var faultsSoFar = data.slice(0, cur + 1).filter(function (x) { return x.status === 'F'; }).length;
+          detailEl.innerHTML =
+            '<p class="callout-title">Langkah t=' + (cur + 1) + ' (Mengakses Page ' + stepData.ref + ') | Akumulasi Fault: ' + faultsSoFar + '</p>' +
+            '<p style="margin-bottom:0;">' + stepData.note + '</p>';
+        }
+
+        prevBtn.addEventListener('click', function () { if (cur > 0) { cur--; render(); } });
+        nextBtn.addEventListener('click', function () { if (cur < data.length - 1) { cur++; render(); } });
+        render();
+      }
+
+      setupPRViewer('lruTable', 'lruDetail', 'lruPrev', 'lruNext', buildLRUData());
+      setupPRViewer('optTable', 'optDetail', 'optPrev', 'optNext', buildOptData());
+    })();
+  </script>
+</body>
+</html>
